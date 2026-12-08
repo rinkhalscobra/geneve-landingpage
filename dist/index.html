@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143d2f">
+  <meta name="description" content="A clearer view of your financial future. Explore the Aven investing platform concept, from a unified portfolio to powerful investment insights.">
+  <title>Aven — Your future. Worth investing in.</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="container nav">
+      <a class="wordmark" href="#" aria-label="Aven home"><span class="brand-symbol" aria-hidden="true">✳</span>aven<span class="wordmark-period">.</span></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#platform">The platform</a><a href="#invest">Ways to invest</a><a href="#perspective">Our perspective</a>
+      </nav>
+      <div class="nav-actions"><button class="text-button" data-open="demo">Explore demo</button><button class="button button-dark button-small" data-open="access">Get started</button><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button></div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><a href="#platform">The platform</a><a href="#invest">Ways to invest</a><a href="#perspective">Our perspective</a><button data-open="demo">Explore demo</button></nav>
+  </header>
+  <main id="main">
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="tiny-star">✳</span> A NEW PERSPECTIVE ON INVESTING</div>
+        <h1>Your future.<br>Worth <em>investing</em> in.</h1>
+        <p class="hero-description">Big ambitions deserve a better platform. Bring your investments together, see the bigger picture, and make your next move with clarity.</p>
+        <div class="hero-actions"><button class="button button-lime" data-open="access">Make your next move <span class="button-spark" aria-hidden="true">✳</span></button><button class="play-button" data-open="demo"><span class="play-icon" aria-hidden="true">▶</span> Take a look inside</button></div>
+        <div class="hero-note"><span class="small-check" aria-hidden="true">✓</span> Your goals. Your pace. Your potential.</div>
+      </div>
+      <div class="hero-visual" aria-label="Interactive sample investment portfolio">
+        <div class="orbital orbital-one"></div><div class="orbital orbital-two"></div><div class="visual-grid"></div>
+        <span class="visual-caption">A LITTLE CLARITY. A LOT OF POSSIBILITY.</span>
+        <div class="portfolio-card">
+          <div class="portfolio-top"><span class="portfolio-logo"><span aria-hidden="true">✳</span> aven.</span><span class="demo-pill">Portfolio preview</span><span class="profile" aria-label="Sample user Alex">AL</span></div>
+          <div class="portfolio-body">
+            <div class="portfolio-label">Your total portfolio <span class="icon-info" title="Illustrative demo data">i</span></div>
+            <div class="portfolio-value" id="portfolio-value">$124,582<span>.80</span></div>
+            <div class="portfolio-change"><span id="portfolio-change">+$18,642.42 (17.60%)</span> <span class="muted" id="period-label">past year</span></div>
+            <div class="chart-wrap">
+              <div class="chart-axis"><span>$125k</span><span>$115k</span><span>$105k</span></div>
+              <svg class="portfolio-chart" viewBox="0 0 460 180" role="img" aria-label="Illustrative portfolio growth chart">
+                <defs><linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#76b794" stop-opacity=".28"/><stop offset="100%" stop-color="#76b794" stop-opacity="0"/></linearGradient></defs>
+                <path class="chart-grid" d="M0 25H460M0 85H460M0 145H460"/>
+                <path id="chart-area" fill="url(#chart-fill)"/>
+                <path id="chart-line" fill="none" stroke="#2a7654" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle id="chart-dot" r="4.5" fill="#235e45" stroke="white" stroke-width="3"/>
+              </svg>
+              <div class="chart-months"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Dec</span></div>
+            </div>
+            <div class="chart-controls" aria-label="Portfolio time range"><button data-range="1W" aria-pressed="false">1W</button><button data-range="1M" aria-pressed="false">1M</button><button data-range="3M" aria-pressed="false">3M</button><button data-range="6M" aria-pressed="false">6M</button><button class="active" data-range="1Y" aria-pressed="true">1Y</button><button data-range="ALL" aria-pressed="false">ALL</button></div>
+            <div class="holdings-heading"><span>Your investments</span><span>View allocation</span></div>
+            <div class="holding"><span class="asset-icon stock-icon">S</span><div><strong>Stocks & ETFs</strong><small>Build your long-term view</small></div><div class="holding-number"><strong>$84,716.30</strong><small>+18.42%</small></div><svg viewBox="0 0 70 28" aria-hidden="true"><path d="M1 24 9 21 15 23 22 13 29 15 35 10 42 13 50 5 56 8 68 2"/></svg></div>
+            <div class="holding"><span class="asset-icon bond-icon">B</span><div><strong>Bonds</strong><small>A little more balance</small></div><div class="holding-number"><strong>$39,866.50</strong><small>+5.24%</small></div><svg viewBox="0 0 70 28" aria-hidden="true"><path d="M1 23 12 20 21 21 30 17 38 18 47 12 55 14 68 8"/></svg></div>
+          </div>
+          <div class="portfolio-footer"><span class="lock-icon" aria-hidden="true">▣</span> A clearer view of everything you’re building.</div>
+        </div>
+        <div class="insight-float"><span class="insight-icon" aria-hidden="true">✦</span><div><strong>Small moves. Bigger possibilities.</strong><span>Your future self will thank you.</span></div><span class="float-check" aria-hidden="true">✓</span></div>
+        <div class="visual-footer"><span class="mini-symbol" aria-hidden="true">✳</span><span>Built for your bigger picture.</span><span class="sample-label">ILLUSTRATIVE DATA</span></div>
+      </div>
+    </section>
+    <section class="principles container" aria-label="Our approach"><span>A more considered way<br>to build what’s next.</span><div><span class="principle-icon" aria-hidden="true">◎</span> A world of opportunity</div><div><span class="principle-icon" aria-hidden="true">⊞</span> One connected view</div><div><span class="principle-icon" aria-hidden="true">⌁</span> Clarity at every step</div></section>
+    <section id="platform" class="platform-section section-space">
+      <div class="container">
+        <div class="section-heading"><div><div class="eyebrow">A WIDER VIEW. A SMARTER START.</div><h2>More perspective.<br><em>More possibility.</em></h2></div><p>You don’t need more noise. You need a clear picture of where you are, and the tools to explore where you could go.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card allocation-feature"><div class="feature-art allocation-art"><div class="donut"><div><small>Your portfolio</small><strong>A bigger picture.</strong></div></div><span class="allocation-label label-stocks"><i></i> Stocks & ETFs <strong>68%</strong></span><span class="allocation-label label-bonds"><i></i> Bonds <strong>32%</strong></span></div><div class="feature-copy"><span class="feature-kicker">EVERYTHING, CONNECTED</span><h3>Your whole portfolio.<br>One clear view.</h3><p>Bring the pieces together. Understand your allocation and see how each investment fits into your bigger picture.</p></div></article>
+          <article class="feature-card insight-feature"><div class="feature-art insights-art"><div class="insight-sheet"><div><span class="sheet-icon">✦</span><span>THE AVEN PERSPECTIVE</span><span>5 MIN READ</span></div><h4>Less reacting.<br>More understanding.</h4><div class="abstract-landscape"><i></i><i></i><i></i><i></i><i></i></div></div><span class="reading-tag">A fresh perspective, always.</span></div><div class="feature-copy"><span class="feature-kicker">CONTEXT, NOT COMPLEXITY</span><h3>Turn information<br>into understanding.</h3><p>Go beyond a price chart. Explore the ideas behind your investments with straightforward insights and useful context.</p></div></article>
+          <article class="feature-card recurring-feature"><div class="feature-art recurring-art"><div class="recurring-window"><div><span class="repeat-icon" aria-hidden="true">↻</span><span>A little, on repeat.</span><span class="on-toggle" aria-label="Enabled"></span></div><strong>$250<span>.00</span></strong><div class="recurring-detail"><span>Every month</span><span class="check-badge">✓ Your own rhythm</span></div><div class="month-blocks"><span>JAN<i style="--height:30%"></i></span><span>FEB<i style="--height:45%"></i></span><span>MAR<i style="--height:57%"></i></span><span>APR<i style="--height:72%"></i></span><span>MAY<i style="--height:86%"></i></span><span>JUN<i style="--height:100%"></i></span></div></div></div><div class="feature-copy"><span class="feature-kicker">PROGRESS, AT YOUR PACE</span><h3>Build a habit.<br>Make room for growth.</h3><p>Explore what regular investing could look like for you. Start with an amount that fits your life, and think long term.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section id="invest" class="invest-section container section-space">
+      <div class="section-heading"><div><div class="eyebrow">FIND YOUR NEXT CHAPTER</div><h2>A world to invest in.<br><em>A way that’s yours.</em></h2></div><p>From the companies shaping tomorrow to the foundations of a balanced portfolio. Explore the possibilities.</p></div>
+      <div class="asset-tabs" role="tablist" aria-label="Investment types"><button id="tab-stocks" class="active" role="tab" aria-selected="true" aria-controls="asset-panel" data-asset="stocks">Stocks</button><button id="tab-etfs" role="tab" aria-selected="false" aria-controls="asset-panel" tabindex="-1" data-asset="etfs">ETFs</button><button id="tab-bonds" role="tab" aria-selected="false" aria-controls="asset-panel" tabindex="-1" data-asset="bonds">Bonds</button></div>
+      <div id="asset-panel" class="asset-panel" role="tabpanel" aria-labelledby="tab-stocks" tabindex="0"><div class="asset-intro"><span id="asset-category" class="feature-kicker">A SHARE IN WHAT’S NEXT</span><h3 id="asset-title">Big ideas.<br>Real ownership.</h3><p id="asset-description">Explore the businesses you believe in. Discover familiar names and fresh perspectives from across the market.</p><button class="text-link" data-open="demo">Explore the platform <span aria-hidden="true">✳</span></button></div><div class="market-list" id="market-list"></div></div>
+      <p class="data-note">Market examples are illustrative, not live prices or investment recommendations.</p>
+    </section>
+    <section class="growth-section" id="possibilities"><div class="container growth-layout"><div class="growth-copy"><div class="eyebrow">MAKE SPACE FOR YOUR FUTURE</div><h2>Little by little.<br><em>Look what’s possible.</em></h2><p>Time and consistency can be a powerful combination. Adjust the numbers and explore a possible future for your money.</p><span class="growth-flower" aria-hidden="true">✳</span></div><div class="calculator"><div class="calculator-header"><span>Imagine the possibilities</span><span class="outline-pill">Growth explorer</span></div><div class="calculator-control"><label for="monthly">Monthly contribution</label><output id="monthly-output" for="monthly">$250</output><input type="range" id="monthly" min="50" max="2000" step="50" value="250"><div class="range-labels"><span>$50</span><span>$2,000</span></div></div><div class="calculator-control"><label for="years">Time to grow</label><output id="years-output" for="years">20 years</output><input type="range" id="years" min="1" max="40" value="20"><div class="range-labels"><span>1 year</span><span>40 years</span></div></div><div class="projection"><div><span>Hypothetical future value</span><strong id="future-value">$115,510</strong></div><div class="projection-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="projection-key"><span><i></i> Contributions <strong id="contributions">$60,000</strong></span><span><i></i> Hypothetical growth <strong id="growth">$55,510</strong></span></div><p class="calculator-note">Illustration assumes a constant 6% annual return, compounded monthly, with contributions at month end. Returns are not guaranteed. Taxes, fees, inflation, and market losses are excluded.</p></div></div></section>
+    <section id="perspective" class="perspective-section container section-space"><div class="section-heading"><div><div class="eyebrow">THE LONG VIEW</div><h2>A little knowledge.<br><em>A different perspective.</em></h2></div><p>Good investing starts with understanding. Get comfortable with the ideas that matter.</p></div><div class="articles-grid"><button class="article-card" data-article="start"><div class="article-art art-steps"><span class="art-label">THE FIRST STEP</span><div class="steps-object"><i></i><i></i><i></i><i></i></div><span class="art-symbol">✳</span></div><div class="article-meta">GETTING STARTED <span>4 MIN READ</span></div><h3>Your first investment starts<br>with a better question.</h3><span class="article-read">Read the perspective</span></button><button class="article-card" data-article="balance"><div class="article-art art-balance"><span class="art-label">THE BIGGER PICTURE</span><div class="balance-object"><i></i><i></i><i></i></div><span class="art-symbol">◎</span></div><div class="article-meta">PORTFOLIO THINKING <span>5 MIN READ</span></div><h3>Why your whole portfolio<br>matters more than one pick.</h3><span class="article-read">Read the perspective</span></button><button class="article-card" data-article="time"><div class="article-art art-time"><span class="art-label">TIME ON YOUR SIDE</span><div class="time-object"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-symbol">⌁</span></div><div class="article-meta">LONG-TERM MINDSET <span>3 MIN READ</span></div><h3>The quiet power of<br>showing up consistently.</h3><span class="article-read">Read the perspective</span></button></div></section>
+    <section class="faq-section container"><div><div class="eyebrow">A LITTLE MORE CLARITY</div><h2>Good questions.<br><em>Straight answers.</em></h2></div><div class="faq-list"><details><summary>What is Aven?<span aria-hidden="true">+</span></summary><p>Aven is a concept for a modern investing platform. This interactive website demonstrates the proposed experience, with sample portfolio data, educational content, and a hypothetical growth calculator.</p></details><details><summary>Can I make investments on this website?<span aria-hidden="true">+</span></summary><p>This is an interactive product concept. You can explore the demo and use the calculator, but accounts, deposits, and live investment transactions are not available.</p></details><details><summary>How does the growth explorer work?<span aria-hidden="true">+</span></summary><p>It estimates a hypothetical future value using your monthly contribution, selected time period, and a fixed 6% annual return compounded monthly. It assumes month-end contributions and excludes taxes, fees, and inflation. Real returns vary and investments can lose value.</p></details><details><summary>What happens when I request early access?<span aria-hidden="true">+</span></summary><p>Your preference is saved only in this browser so you can preview the signup experience. No email is sent, and your details are not submitted to a mailing list or used to create an account.</p></details></div></section>
+    <section class="closing-cta container"><div class="closing-text"><div class="eyebrow">THE NEXT CHAPTER IS YOURS</div><h2>A future worth<br><em>starting today.</em></h2><button class="button button-lime" data-open="access">Find your next move <span class="button-spark" aria-hidden="true">✳</span></button></div><div class="closing-art" aria-hidden="true"><span>✳</span><div></div><div></div></div></section>
+  </main>
+  <footer class="footer container"><div class="footer-top"><a class="wordmark" href="#"><span class="brand-symbol" aria-hidden="true">✳</span>aven.</a><span>A clearer view of your financial future.</span><a href="#main">Back to top</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> Aven. An investing platform concept.</span><div><button data-legal="privacy">Privacy</button><button data-legal="terms">Terms</button></div></div><p class="footer-disclaimer">Designed for demonstration. Aven is a fictional brand; no brokerage or advisory services are offered. All portfolio values and market examples are illustrative. Investing involves risk, including the possible loss of principal. Educational content is general information.</p></footer>
+  <dialog id="modal" aria-labelledby="modal-title"><button class="modal-close" aria-label="Close dialog">×</button><div id="modal-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
