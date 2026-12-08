@@ -96,6 +96,7 @@ function calculateGrowth() {
     const input = $(`#${id}`);
     const progress = (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min)) * 100;
     input.style.setProperty('--progress', `${progress}%`);
+    input.style.background = `linear-gradient(to right,#b9d6e9 ${progress}%,#58798e ${progress}%)`;
     input.setAttribute('aria-valuetext', id === 'monthly' ? `${currency.format(monthly)} per month` : `${years} years`);
   });
   $$('.projection-bars i').forEach((bar, i) => {
@@ -103,7 +104,7 @@ function calculateGrowth() {
     const partValue = monthly * (Math.pow(1 + monthlyRate, partMonths) - 1) / monthlyRate;
     const paidShare = monthly * partMonths / partValue * 100;
     bar.style.setProperty('--bar-height', `${Math.max(8, partValue / future * 100)}%`);
-    bar.style.background = `linear-gradient(0deg,#547548 0 ${paidShare}%,#cde890 ${paidShare}% 100%)`;
+    bar.style.background = `linear-gradient(0deg,#6f95af 0 ${paidShare}%,#bdd9ee ${paidShare}% 100%)`;
   });
 }
 $('#monthly').addEventListener('input', calculateGrowth);

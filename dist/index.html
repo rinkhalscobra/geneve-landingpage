@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#143d2f">
+  <meta name="theme-color" content="#203747">
   <meta name="description" content="A clearer view of your financial future. Explore the Aven investing platform concept, from a unified portfolio to powerful investment insights.">
-  <title>Aven — Your future. Worth investing in.</title>
+  <title>Aven — A considered approach to your financial future.</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -26,14 +27,22 @@
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><a href="#platform">The platform</a><a href="#invest">Ways to invest</a><a href="#perspective">Our perspective</a><button data-open="demo">Explore demo</button></nav>
   </header>
   <main id="main">
-    <section class="hero container">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="tiny-star">✳</span> A NEW PERSPECTIVE ON INVESTING</div>
-        <h1>Your future.<br>Worth <em>investing</em> in.</h1>
-        <p class="hero-description">Big ambitions deserve a better platform. Bring your investments together, see the bigger picture, and make your next move with clarity.</p>
-        <div class="hero-actions"><button class="button button-lime" data-open="access">Make your next move <span class="button-spark" aria-hidden="true">✳</span></button><button class="play-button" data-open="demo"><span class="play-icon" aria-hidden="true">▶</span> Take a look inside</button></div>
-        <div class="hero-note"><span class="small-check" aria-hidden="true">✓</span> Your goals. Your pace. Your potential.</div>
+    <section class="intro container" aria-labelledby="intro-title">
+      <div class="intro-main">
+        <div class="eyebrow">PERSPECTIVE. CLARITY. CONTINUITY.</div>
+        <h1 id="intro-title">Your future deserves<br><span>a considered approach.</span></h1>
+        <p>An informed approach to markets, a clear view of your portfolio and the perspective to keep your long-term goals in sight.</p>
       </div>
+      <aside class="intro-aside"><span class="aside-rule" aria-hidden="true"></span><h2>Your goals lead the<br> conversation.</h2><p>Take time to understand the opportunities, ask the right questions and consider what matters to you.</p><button class="contact-link" data-open="access">Contact us</button></aside>
+    </section>
+    <section class="gateway container" aria-label="Explore Aven">
+      <button class="gateway-card photo-card platform-photo" data-open="demo"><img src="assets/portfolio-perspective.png" alt="A woman thoughtfully reviewing a tablet in a light-filled office" width="1024" height="1536" fetchpriority="high"><span class="round-control" aria-hidden="true">+</span><span class="gateway-copy"><span class="gateway-kicker">PLATFORM</span><strong>Your portfolio, in<br> perspective.</strong></span></button>
+      <div class="gateway-middle"><a class="gateway-card approach-card" href="#platform"><span class="gateway-kicker">OUR APPROACH</span><h2>Good decisions begin<br> with a clear plan.</h2><span class="round-control" aria-hidden="true">+</span></a><button class="gateway-card knowledge-card" data-article="start"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><strong>A more informed investment journey.</strong><span class="card-plus" aria-hidden="true">+</span></button></div>
+      <a class="gateway-card photo-card company-photo" href="#perspective"><img src="assets/long-term-perspective.png" alt="An illustrative Swiss waterfront with historic architecture and distant mountains" width="1024" height="1536"><span class="round-control" aria-hidden="true">+</span><span class="gateway-copy"><span class="gateway-kicker">PERSPECTIVE</span><strong>A longer-term point of<br> view.</strong></span></a>
+    </section>
+    <section class="principles container" aria-label="Our approach"><span>A more considered way<br>to build what’s next.</span><div><span class="principle-icon" aria-hidden="true">◎</span> A world of opportunity</div><div><span class="principle-icon" aria-hidden="true">⊞</span> One connected view</div><div><span class="principle-icon" aria-hidden="true">⌁</span> Clarity at every step</div></section>
+    <section class="hero container portfolio-section" aria-labelledby="portfolio-heading">
+      <div class="hero-copy"><div class="eyebrow">YOUR PORTFOLIO, IN PERSPECTIVE</div><h2 id="portfolio-heading">A clear view.<br><em>A considered next step.</em></h2><p class="hero-description">Bring your investments together and see how each piece fits your long-term ambitions. A little more clarity, whenever you need it.</p><div class="hero-actions"><button class="button button-dark" data-open="demo">Explore the platform</button><a class="portfolio-explore" href="#invest">Ways to invest</a></div><div class="hero-note"><span class="small-check" aria-hidden="true">✓</span> An interactive preview. Your bigger picture.</div></div>
       <div class="hero-visual" aria-label="Interactive sample investment portfolio">
         <div class="orbital orbital-one"></div><div class="orbital orbital-two"></div><div class="visual-grid"></div>
         <span class="visual-caption">A LITTLE CLARITY. A LOT OF POSSIBILITY.</span>
@@ -46,11 +55,11 @@
             <div class="chart-wrap">
               <div class="chart-axis"><span>$125k</span><span>$115k</span><span>$105k</span></div>
               <svg class="portfolio-chart" viewBox="0 0 460 180" role="img" aria-label="Illustrative portfolio growth chart">
-                <defs><linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#76b794" stop-opacity=".28"/><stop offset="100%" stop-color="#76b794" stop-opacity="0"/></linearGradient></defs>
+                <defs><linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7baccb" stop-opacity=".28"/><stop offset="100%" stop-color="#7baccb" stop-opacity="0"/></linearGradient></defs>
                 <path class="chart-grid" d="M0 25H460M0 85H460M0 145H460"/>
                 <path id="chart-area" fill="url(#chart-fill)"/>
-                <path id="chart-line" fill="none" stroke="#2a7654" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle id="chart-dot" r="4.5" fill="#235e45" stroke="white" stroke-width="3"/>
+                <path id="chart-line" fill="none" stroke="#517f9f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle id="chart-dot" r="4.5" fill="#365f7d" stroke="white" stroke-width="3"/>
               </svg>
               <div class="chart-months"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Dec</span></div>
             </div>
@@ -65,7 +74,6 @@
         <div class="visual-footer"><span class="mini-symbol" aria-hidden="true">✳</span><span>Built for your bigger picture.</span><span class="sample-label">ILLUSTRATIVE DATA</span></div>
       </div>
     </section>
-    <section class="principles container" aria-label="Our approach"><span>A more considered way<br>to build what’s next.</span><div><span class="principle-icon" aria-hidden="true">◎</span> A world of opportunity</div><div><span class="principle-icon" aria-hidden="true">⊞</span> One connected view</div><div><span class="principle-icon" aria-hidden="true">⌁</span> Clarity at every step</div></section>
     <section id="platform" class="platform-section section-space">
       <div class="container">
         <div class="section-heading"><div><div class="eyebrow">A WIDER VIEW. A SMARTER START.</div><h2>More perspective.<br><em>More possibility.</em></h2></div><p>You don’t need more noise. You need a clear picture of where you are, and the tools to explore where you could go.</p></div>
