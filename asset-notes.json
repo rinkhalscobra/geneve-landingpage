@@ -1,6 +1,6 @@
 {
   "method": "Built-in image_gen tool",
-  "purpose": "Original editorial photographs matching the mood of the user's visual reference. These are illustrative scenes, not actual Aven employees or offices.",
+  "purpose": "Original editorial photographs matching the mood of the user's visual reference. These are illustrative scenes, not actual Geneve employees or offices.",
   "assets": [
     {
       "path": "dist/assets/portfolio-perspective.jpg",

@@ -14,4 +14,4 @@ const server = http.createServer(async (req, res) => {
     res.end(body);
   } catch { res.writeHead(404).end('Not found'); }
 });
-server.listen(Number(process.env.PORT) || 3000, '127.0.0.1', () => console.log(`Aven preview: http://localhost:${server.address().port}`));
+server.listen(Number(process.env.PORT) || 3000, '127.0.0.1', () => console.log(`Geneve preview: http://localhost:${server.address().port}`));
