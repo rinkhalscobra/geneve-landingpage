@@ -1,0 +1,7 @@
+{
+  "source": "User-provided Geneve logo, matching C:/Users/3/Desktop/genevinvest/public/logo.png",
+  "original": "dist/assets/geneve-logo-original.png",
+  "web_asset": "dist/assets/geneve-logo.svg",
+  "method": "Original PNG embedded unchanged in an SVG viewport that excludes the surrounding empty margin.",
+  "usage": ["Header", "Portfolio preview", "Footer", "Browser favicon"]
+}
