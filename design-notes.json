@@ -1,0 +1,20 @@
+{
+  "method": "Built-in image_gen tool",
+  "reference": "https://oravo.framer.website/",
+  "direction": "Original Aven design, midnight blue and ice-blue glass, interactive native dashboard and simulator. Photographs and 3D assets are illustrative.",
+  "assets": [
+    {
+      "path": "dist/assets/horizon-v3.jpg",
+      "prompt": "Use case: ads-marketing. Asset type: panoramic atmospheric background for a premium investing website hero. Create an exceptionally refined cinematic 3D render on almost-black midnight navy (#070d16). A monumental elliptical torus of clear optical glass and brushed silver, viewed at an oblique angle, floats just above a dark reflective surface. Electric ice blue and subtle cyan light trace its fine edges and refract through the glass in beautiful concentric ripples. Composition is ultra wide, object and bright curved rims occupy lower half and far left and right sides; keep upper center mostly dark negative space for native webpage text. Fine volumetric haze, physically realistic caustics, quiet architectural precision, premium industrial design, studio CGI, high contrast, no warm colors. Seamless nearly black edges. No words, no logo, no UI, no lettering."
+    },
+    {
+      "path": "dist/assets/orbits-v3.jpg",
+      "prompt": "Use case: product-mockup. Asset type: portrait editorial 3D illustration for a premium fintech website. A sculptural pair of thick interlocking clear glass rings, one smoked navy and one translucent frosted ice-blue, levitating above a midnight blue reflective floor. Brushed titanium rims and precise refractive details, delicate cyan-blue edge illumination with one soft white highlight. The rings form an elegant abstract orbit rather than a chain. Close-up product photography, dramatic dark studio lighting, almost black navy background, asymmetric sophisticated composition, premium Apple-like industrial craftsmanship, very realistic 3D material, subtle reflected caustics. Portrait composition with room around object. No text, no icons, no logos, no watermark."
+    },
+    {
+      "path": "dist/assets/vault-v3.jpg",
+      "prompt": "Use case: product-mockup. Asset type: portrait premium website security illustration. A monumental machined titanium circular vault mechanism inset into a perfectly smooth dark navy block, photographed in close three-quarter perspective. Fine concentric rings, precision metal grooves, deep almost black recesses, narrow continuous cyan ice-blue light in the vault seam. A compact luminous glass cube floats just in front of the center of the mechanism, suggesting clarity and transparency. Understated cinematic industrial still life, dark midnight blue environment, realistic material microtextures, high-end financial technology advertising, blue-white highlights only. Compose vault to the right half, crop close, visually impressive yet restrained. No text, no numbers, no logos, no watermark."
+    }
+  ],
+  "delivery": "Original generated images retained at their tool-provided paths; production assets encoded as JPEG at quality 90 without changing their composition or dimensions."
+}

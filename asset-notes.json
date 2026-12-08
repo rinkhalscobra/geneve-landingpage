@@ -3,11 +3,11 @@
   "purpose": "Original editorial photographs matching the mood of the user's visual reference. These are illustrative scenes, not actual Aven employees or offices.",
   "assets": [
     {
-      "path": "dist/assets/portfolio-perspective.png",
+      "path": "dist/assets/portfolio-perspective.jpg",
       "prompt": "Use case: photorealistic-natural. Asset type: photograph for a premium investment website card, portrait orientation. Create a refined realistic editorial photograph of an adult businesswoman with dark brown hair loosely tied up, dressed in a dark navy blouse, sitting at a polished desk and studying a slim tablet in her hands. Three-quarter view from across the desk. A quiet elegant European office with tall windows and a subtle out-of-focus city skyline behind her, soft overcast daylight. Muted slate blue, charcoal and cool neutral colors. Authentic natural skin texture, calm thoughtful expression. Frame from waist up with desk in lower third; subject centered so the photo can be cropped vertically. Understated private banking campaign aesthetic, no excessive styling. No words, no logos, no watermarks, no graphic overlays."
     },
     {
-      "path": "dist/assets/long-term-perspective.png",
+      "path": "dist/assets/long-term-perspective.jpg",
       "prompt": "Use case: photorealistic-natural. Asset type: photograph for a premium investment website card, portrait orientation. Create a high-end realistic editorial travel photograph of a grand historic Swiss waterfront building with pale limestone facade, mansard slate roofs and a small Swiss flag, seen across a calm blue lake or river with an elegant low stone bridge in the foreground. Snow-covered Alpine mountains faintly visible in the far background, pale blue sky and soft wispy clouds, green trees at the edge. Restrained blue-gray palette, quiet morning daylight, timeless European architectural photography. Building centered in middle of frame, water in lower third, sky in upper third. No people as the focus, no text, no watermark, no graphic overlays."
     }
   ]
