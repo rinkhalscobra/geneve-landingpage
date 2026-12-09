@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "check": "node --check dist/app.js && node --check dist/dialogs.js && node --check dist/contact.js"
+    "build": "node scripts/build-worker.mjs",
+    "check": "node --check public/app.js && node --check public/dialogs.js && node --check public/contact.js && node --check worker/index.mjs",
+    "test": "node --test tests/contact.test.mjs"
   }
 }

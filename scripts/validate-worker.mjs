@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const source=await readFile(new URL('../dist/server/index.js',import.meta.url),'utf8');
+const module=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+assert.equal(typeof module.default?.fetch,'function');
+const response=await module.default.fetch(new Request('https://geneve.example/'),{});
+assert.equal(response.status,200);assert.match(await response.text(),/Geneve/);
+const client=await module.default.fetch(new Request('https://geneve.example/contact.js'),{});assert.equal(client.status,200);assert.match(client.headers.get('content-type'),/javascript/);
+assert.ok(!/aff__[A-Za-z0-9_-]{20,}/.test(source),'Affiliate key must not be embedded in the artifact');
+console.log(`Validated Worker artifact, static assets, and secret exclusion (${createHash('sha256').update(source).digest('hex').slice(0,12)}).`);
