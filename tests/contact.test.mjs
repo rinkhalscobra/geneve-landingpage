@@ -23,7 +23,7 @@ test('rejects invalid requests and missing configuration before contacting the C
 test('maps all four fields correctly and keeps the secret in upstream headers only',async()=>{
  const body=details();let posted;
  const app=createApp({upstreamFetch:async(url,options)=>{
-  assert.equal(url.origin,'https://genevcrm.com');assert.equal(options.headers.Authorization,'Bearer unit-test-secret');assert.equal(options.redirect,'error');
+  assert.equal(url.origin,'https://genevcrm.com');assert.equal(options.headers.Authorization,'Bearer unit-test-secret');assert.equal(options.redirect,'manual');
   if(url.pathname.endsWith('/statuses')){assert.equal(url.searchParams.get('external_lead_id'),'geneve-web-'+body.request_id);return noLeads();}
   posted=JSON.parse(options.body);return reply({ok:true,lead_id:'crm-lead-1'},201);
  }});
@@ -56,6 +56,14 @@ test('never treats a failed CRM response as successful or exposes upstream error
 test('handles unavailable status lookups without blindly ingesting',async()=>{
  let posts=0;const app=createApp({upstreamFetch:async(url,options)=>{if(options.method==='POST')posts++;return reply({error:'service_unavailable'},503);}});
  assert.equal((await app(request(details()),env)).status,503);assert.equal(posts,0);
+});
+test('calls the runtime fetch with its global receiver',async()=>{
+ const originalFetch=globalThis.fetch;
+ globalThis.fetch=async function(){assert.equal(this,globalThis);return noLeads();};
+ try{
+  const app=createApp();const response=await app(request(details({mode:'check'})),env);
+  assert.equal(response.status,409);assert.equal((await response.json()).error,'not_received');
+ }finally{globalThis.fetch=originalFetch;}
 });
 test('rejects oversized and malformed JSON bodies',async()=>{
  const app=createApp();assert.equal((await app(request(details({name:'x'.repeat(5000)})),env)).status,413);

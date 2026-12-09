@@ -35,7 +35,7 @@ async function readJsonBody(request) {
 
 export function createApp({upstreamFetch=(input,init)=>globalThis.fetch(input,init),assets={},clock=()=>Date.now()}={}) {
  const inFlight=new Map();const limits=new Map();const decodedAssets=new Map();
- const crmFetch=(path,key,options={})=>upstreamFetch(new URL(path,CRM_ORIGIN),{...options,headers:{Authorization:`Bearer ${key}`,Accept:'application/json',...(options.headers||{})},redirect:'error',signal:AbortSignal.timeout(10000)});
+ const crmFetch=(path,key,options={})=>upstreamFetch(new URL(path,CRM_ORIGIN),{...options,headers:{Authorization:`Bearer ${key}`,Accept:'application/json',...(options.headers||{})},redirect:'manual',signal:AbortSignal.timeout(10000)});
  async function lookup(key,externalId) {
   const query=new URLSearchParams({external_lead_id:externalId,limit:'1'});
   const response=await crmFetch(`${STATUS_PATH}?${query}`,key);
@@ -46,7 +46,7 @@ export function createApp({upstreamFetch=(input,init)=>globalThis.fetch(input,in
  const accepted=(leadId,externalId,duplicate=false)=>({body:{ok:true,lead_id:leadId,external_lead_id:externalId,duplicate},status:duplicate?200:201});
  async function submit(data,key) {
   const externalId=`geneve-web-${data.requestId}`;
-  let existing;try{existing=await lookup(key,externalId);}catch(error){console.warn('GenevCRM lookup unavailable',{category:error.name,detail:String(error.message||'').replaceAll(key,'[redacted]').slice(0,200)});return {body:{ok:false,error:'crm_unavailable',retry_mode:data.mode==='check'?'check':'submit'},status:503};}
+  let existing;try{existing=await lookup(key,externalId);}catch(error){console.warn('GenevCRM lookup unavailable',{category:error.name});return {body:{ok:false,error:'crm_unavailable',retry_mode:data.mode==='check'?'check':'submit'},status:503};}
   if(existing)return accepted(existing.lead_id,externalId,true);
   if(data.mode==='check')return {body:{ok:false,error:'not_received',retry_mode:'submit'},status:409};
   const payload={first_name:data.fields.name,last_name:data.fields.surname,full_name:`${data.fields.name} ${data.fields.surname}`,email:data.fields.email,phone:data.fields.phone,platform:'Geneve landing page',external_lead_id:externalId,payload:{source:'geneve_contact_form',page:'/',form_version:1}};
