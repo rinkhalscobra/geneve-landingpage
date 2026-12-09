@@ -33,7 +33,7 @@ async function readJsonBody(request) {
  try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{throw new Error('invalid_json');}
 }
 
-export function createApp({upstreamFetch=(input,init)=>globalThis.fetch(input,init),assets={},clock=()=>Date.now()}={}) {
+export function createApp({upstreamFetch=(input,init)=>globalThis.fetch(input,init),assets={},clock=()=>Date.now(),identifyClient=request=>request.headers.get('oai-authenticated-user-id')||request.headers.get('cf-connecting-ip')||'private-site'}={}) {
  const inFlight=new Map();const limits=new Map();const decodedAssets=new Map();
  const crmFetch=(path,key,options={})=>upstreamFetch(new URL(path,CRM_ORIGIN),{...options,headers:{Authorization:`Bearer ${key}`,Accept:'application/json',...(options.headers||{})},redirect:'manual',signal:AbortSignal.timeout(10000)});
  async function lookup(key,externalId) {
@@ -68,7 +68,7 @@ export function createApp({upstreamFetch=(input,init)=>globalThis.fetch(input,in
    const origin=request.headers.get('origin');const fetchSite=request.headers.get('sec-fetch-site');
    if((origin&&origin!==url.origin)||(fetchSite&&fetchSite!=='same-origin'&&fetchSite!=='none'))return json({ok:false,error:'forbidden'},403);
    if(!(request.headers.get('content-type')||'').toLowerCase().startsWith('application/json'))return json({ok:false,error:'unsupported_media_type'},415);
-   const identity=request.headers.get('oai-authenticated-user-id')||request.headers.get('cf-connecting-ip')||'private-site';const now=clock();const bucket=limits.get(identity);if(bucket&&bucket.until>now&&bucket.count>=15)return json({ok:false,error:'rate_limited'},429,{'Retry-After':'60'});limits.set(identity,bucket&&bucket.until>now?{...bucket,count:bucket.count+1}:{count:1,until:now+60000});if(limits.size>1000)for(const [id,entry]of limits)if(entry.until<=now)limits.delete(id);
+   const identity=identifyClient(request);const now=clock();const bucket=limits.get(identity);if(bucket&&bucket.until>now&&bucket.count>=15)return json({ok:false,error:'rate_limited'},429,{'Retry-After':'60'});limits.set(identity,bucket&&bucket.until>now?{...bucket,count:bucket.count+1}:{count:1,until:now+60000});if(limits.size>1000)for(const [id,entry]of limits)if(entry.until<=now)limits.delete(id);
    let body;try{body=await readJsonBody(request);}catch(error){return json({ok:false,error:error.message==='too_large'?'payload_too_large':'invalid_json'},error.message==='too_large'?413:400);}
    const data=validateContact(body);if(Object.keys(data.issues).length)return json({ok:false,error:'validation_failed',issues:data.issues},400);
    const key=env.GENEVCRM_AFFILIATE_API_KEY;if(typeof key!=='string'||!key)return json({ok:false,error:'service_unavailable',retry_mode:data.mode},503);

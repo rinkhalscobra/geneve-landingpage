@@ -1,5 +1,17 @@
 # GenevCRM contact integration
 
+## Production on Vercel
+
+`vercel.json` explicitly selects static hosting for `public/` and the dedicated Node.js function at `api/contact.mjs`. It overrides framework autodetection, runs syntax checks and regression tests on every Vercel build, and skips the Cloudflare Worker build. The page and assets are served directly by the CDN even if the contact API or CRM is unavailable.
+
+Configure `GENEVCRM_AFFILIATE_API_KEY` as a private Vercel production environment variable. The function reads it at runtime; it is never included in public files. New enquiries use `platform: "Ger"`.
+
+`server.mjs` is for local development only. It must not be selected as the Vercel production entrypoint: it runs a build and starts a listening server. The `.openai` configuration and `npm run build` remain available for the separate Cloudflare Worker deployment.
+
+Run `npm test` and `npm run check` before publishing. The Vercel tests cover function startup without generated files, missing-secret failure, payload mapping through the production entrypoint, and visitor rate-limit separation.
+
+## Shared contact handler
+
 The form submits to the same-origin `POST /api/contact` Worker route. The server validates the four fields and forwards them as `first_name`, `last_name`, `full_name`, `email`, and `phone`, with platform `Ger` and a unique `geneve-web-<UUID>` external reference.
 
 `GENEVCRM_AFFILIATE_API_KEY` is a private Sites runtime secret. Never put its value in the public directory, hosting manifest, source, or build output. `.env.example` contains its name only.
