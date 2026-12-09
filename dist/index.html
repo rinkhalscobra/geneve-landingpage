@@ -1,62 +1,519 @@
 <!doctype html>
 <html lang="en">
+
 <head>
- <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070d16">
- <title>Geneve — Perspective changes everything.</title><meta name="description" content="A more considered way to invest. Explore Geneve's interactive portfolio, discover investments, and see the possibilities of a long-term view.">
- <link rel="icon" href="assets/geneve-logo.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
- <link rel="preload" as="image" href="assets/horizon-v3.jpg"><link rel="stylesheet" href="experience.css"><script src="app.js" defer></script><script src="dialogs.js" defer></script><script src="contact.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070d16">
+    <meta name="color-scheme" content="light dark">
+    <script src="theme.js"></script>
+    <title>Geneve</title>
+    <meta name="description"
+        content="A more considered way to invest. Explore Geneve's interactive portfolio, discover investments, and see the possibilities of a long-term view.">
+    <link rel="icon" href="assets/geneve-logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&display=swap"
+        rel="stylesheet">
+    <link rel="preload" as="image" href="assets/horizon-v3.jpg">
+    <link rel="stylesheet" href="experience.css">
+    <link rel="stylesheet" href="color-themes.css">
+    <script src="app.js" defer></script>
+    <script src="dialogs.js" defer></script>
+    <script src="contact.js" defer></script>
 </head>
+
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
- <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
- <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l4-5 4 3 6-7"/></symbol>
- <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
- <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
- <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6h14M5 18h14"/></symbol>
- <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6l9-4Z"/><path d="m8 12 3 3 5-6"/></symbol>
- <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
- <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
- <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6M17 2v6M3 11h18M7 15h2M12 15h2M7 18h2"/></symbol>
- <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
- <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
- <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8M8 16h6"/></symbol>
- <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></symbol>
-</defs></svg>
-<header class="header"><div class="nav container"><a class="wordmark" href="#" aria-label="Geneve home"><img class="brand-logo" src="assets/geneve-logo.svg" alt="" width="40" height="40">Geneve<span class="brand-period">.</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="#platform">The platform</a><a href="#invest">Ways to invest</a><a href="#possibilities">The long view</a><a href="#contact">Contact</a></nav><div class="nav-actions"><button class="text-button" data-open="demo">Explore demo</button><button class="button button-primary button-small" data-open="access">Get started</button><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button></div></div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><a href="#platform">The platform</a><a href="#invest">Ways to invest</a><a href="#possibilities">The long view</a><a href="#contact">Contact</a><button data-open="demo">Explore demo</button></nav></header>
-<main id="main">
- <section class="hero-section" aria-labelledby="hero-title">
-  <div class="hero-atmosphere" aria-hidden="true"><img src="assets/horizon-v3.jpg" width="2172" height="724" alt=""><div class="atmosphere-glow"></div><div class="dot-field"></div></div>
-  <div class="hero-copy container"><span class="eyebrow hero-eyebrow"><svg class="icon"><use href="#i-spark"/></svg> A NEW PERSPECTIVE ON INVESTING</span><h1 id="hero-title">Perspective changes<br><span>everything.</span></h1><p>Your ambition deserves a clearer view. Bring your investments together and make space for what comes next.</p><div class="hero-actions"><button class="button button-primary" data-open="access">Make your next move</button><a class="button button-secondary" href="#platform-preview"><span class="play-circle" aria-hidden="true">▶</span> See Geneve in action</a></div><div class="hero-caption"><span>Considered investing.</span><span>Built around your bigger picture.</span></div></div>
-  <div class="dashboard-container container" id="platform-preview"><div class="dashboard-glow" aria-hidden="true"></div><div class="app-window">
-   <aside class="app-sidebar"><a class="app-logo" href="#" aria-label="Geneve home"><img class="brand-logo app-brand-logo" src="assets/geneve-logo.svg" alt="" width="30" height="30"> Geneve.</a><span class="workspace-label">PERSONAL WORKSPACE</span><div class="app-navigation" aria-label="Demo portfolio views"><button class="active" data-view="overview" aria-pressed="true"><svg class="icon"><use href="#i-grid"/></svg> Overview</button><button data-view="holdings" aria-pressed="false"><svg class="icon"><use href="#i-layers"/></svg> Investments</button><button data-view="activity" aria-pressed="false"><svg class="icon"><use href="#i-clock"/></svg> Activity <span class="nav-count">3</span></button><a href="#possibilities"><svg class="icon"><use href="#i-chart"/></svg> Growth explorer</a></div><div class="sidebar-bottom"><div class="demo-mode"><svg class="icon"><use href="#i-spark"/></svg><span>A little look ahead.<small>Explore with sample data.</small></span></div><div class="account"><span class="avatar">AL</span><span>Alex’s portfolio<small>Personal account</small></span><span class="account-dots" aria-hidden="true">···</span></div></div></aside>
-   <div class="app-main"><div class="app-topbar"><div><span class="breadcrumb">Your workspace</span><span class="breadcrumb-divider">/</span><strong id="app-view-title">Overview</strong></div><div class="app-topbar-right"><span class="sample-badge">Interactive preview</span><span class="avatar small-avatar">AL</span></div></div>
-    <div class="app-content" id="overview-panel"><div class="overview-heading"><div><span class="overline">THE BIGGER PICTURE</span><h2>Your portfolio, in perspective.</h2></div><button class="app-action" data-open="access"><svg class="icon"><use href="#i-plus"/></svg> Add to your future</button></div><div class="dashboard-grid"><section class="balance-panel"><div class="balance-header"><div><span class="panel-label">Total portfolio value</span><strong class="portfolio-value" id="portfolio-value">$124,582<span>.80</span></strong><div class="portfolio-change"><span id="portfolio-change">+$18,642.42 (17.60%)</span> <span id="period-label">past year</span></div></div><svg class="balance-spark icon" aria-hidden="true"><use href="#i-spark"/></svg></div><div class="chart-wrap" id="portfolio-chart-wrap"><div class="chart-axis"><span>$125k</span><span>$115k</span><span>$105k</span></div><svg class="portfolio-chart" viewBox="0 0 600 190" role="img" tabindex="0" aria-label="Illustrative portfolio growth chart. Use left and right keys to inspect sample values."><defs><linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#76bfff" stop-opacity=".2"/><stop offset="100%" stop-color="#76bfff" stop-opacity="0"/></linearGradient></defs><path class="chart-grid" d="M0 25H600M0 85H600M0 145H600"/><path id="chart-area" fill="url(#chart-fill)"/><path id="chart-line" fill="none" stroke="#8acbff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle id="chart-dot" r="4" fill="#b7dfff"/><line id="chart-crosshair" y1="0" y2="185" stroke="#8acbff" stroke-opacity=".4" stroke-dasharray="3 4" visibility="hidden"/></svg><div class="chart-tooltip" id="chart-tooltip" hidden></div><div class="chart-months"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Dec</span></div></div><div class="balance-bottom"><span class="chart-helper">Sample performance</span><div class="chart-controls" aria-label="Portfolio time range"><button data-range="1W" aria-pressed="false">1W</button><button data-range="1M" aria-pressed="false">1M</button><button data-range="3M" aria-pressed="false">3M</button><button data-range="6M" aria-pressed="false">6M</button><button class="active" data-range="1Y" aria-pressed="true">1Y</button><button data-range="ALL" aria-pressed="false">ALL</button></div></div></section><aside class="allocation-panel"><div class="panel-heading"><span>Asset allocation</span><svg class="icon"><use href="#i-layers"/></svg></div><div class="allocation-donut"><div><span>2 asset classes</span><strong>A wider view.</strong></div></div><div class="allocation-legend"><div><i></i><span>Stocks & ETFs</span><strong>68%</strong></div><div><i></i><span>Bonds</span><strong>32%</strong></div></div><div class="allocation-note"><svg class="icon"><use href="#i-spark"/></svg><span>A little balance.<br>A bigger perspective.</span></div></aside></div><div class="holdings-heading"><h3>Your investments</h3><button data-view="holdings">View all investments</button></div><div class="dashboard-holdings" id="dashboard-holdings"></div></div>
-    <div class="app-content alternate-panel" id="holdings-panel" hidden><span class="overline">THE PIECES OF YOUR PORTFOLIO</span><h2>Every investment. One clear view.</h2><p class="panel-description">Explore the sample holdings behind this portfolio.</p><label class="holding-search"><svg class="icon"><use href="#i-search"/></svg><input id="holdings-search" type="search" placeholder="Search a company or ticker" aria-label="Search sample investments"></label><div id="all-holdings"></div><p class="app-disclaimer">Illustrative holdings only. Prices are sample data.</p></div>
-    <div class="app-content alternate-panel" id="activity-panel" hidden><span class="overline">SMALL STEPS, OVER TIME</span><h2>A considered rhythm.</h2><p class="panel-description">A sample of how your investing activity could come together.</p><div class="activity-list"><div><span class="activity-icon"><svg class="icon"><use href="#i-plus"/></svg></span><span>Monthly contribution<small>Today · Sample activity</small></span><strong>+$250.00</strong></div><div><span class="activity-icon"><svg class="icon"><use href="#i-layers"/></svg></span><span>World Equity ETF<small>Yesterday · Sample purchase</small></span><strong>$170.00</strong></div><div><span class="activity-icon"><svg class="icon"><use href="#i-layers"/></svg></span><span>Bond allocation<small>Yesterday · Sample purchase</small></span><strong>$80.00</strong></div></div><p class="app-disclaimer">No real contributions, purchases, or payments have been made.</p></div>
-    <div class="app-bottom-bar"><span><svg class="icon"><use href="#i-lock"/></svg> Your bigger picture, beautifully connected.</span><span>Illustrative data</span></div>
-   </div>
-  </div><div class="dashboard-footnote"><span><svg class="icon"><use href="#i-spark"/></svg> This is a working preview. Go ahead, explore.</span><a href="#platform">Meet your next perspective</a></div></div>
- </section>
- <section class="possibility-strip container reveal" aria-label="Platform experience"><div><svg class="icon"><use href="#i-globe"/></svg><span>A world to explore<strong>Stocks. ETFs. Bonds.</strong></span></div><div><svg class="icon"><use href="#i-layers"/></svg><span>The pieces, together<strong>One connected view.</strong></span></div><div><svg class="icon"><use href="#i-chart"/></svg><span>The long-term view<strong>Your pace. Your potential.</strong></span></div><div><svg class="icon"><use href="#i-spark"/></svg><span>Considered by design<strong>Clarity comes first.</strong></span></div></section>
- <section id="platform" class="platform-section container section-space"><div class="section-heading reveal"><div><span class="eyebrow">A WIDER VIEW</span><h2>Less noise.<br><span>More possibility.</span></h2></div><p>Investing starts to feel different when the pieces make sense. Geneve brings a little more perspective to every step.</p></div><div class="journey-grid">
-  <article class="journey-card reveal"><div class="journey-visual mix-visual"><div class="mix-orbit" aria-hidden="true"></div><div class="mix-card"><div><span class="mini-asset">S</span><span>Stocks & ETFs</span><strong>68%</strong></div><div class="mix-bar"><i></i></div><div><span class="mini-asset muted-asset">B</span><span>Bonds</span><strong>32%</strong></div><div class="mix-bar second-bar"><i></i></div></div><span class="visual-tag">THE WHOLE PICTURE</span></div><div class="journey-copy"><svg class="icon"><use href="#i-layers"/></svg><h3>Find your balance.</h3><p>Understand what you own and how each investment fits your bigger picture.</p></div></article>
-  <article class="journey-card reveal"><div class="journey-visual rhythm-visual"><div class="rhythm-window"><div><svg class="icon"><use href="#i-calendar"/></svg><span>A little, on repeat.</span><span class="on-toggle" aria-label="Sample plan enabled"></span></div><strong>$250<span>.00</span></strong><div class="rhythm-tabs" aria-label="Sample contribution frequency"><button data-rhythm="Weekly" aria-pressed="false">Weekly</button><button class="active" data-rhythm="Monthly" aria-pressed="true">Monthly</button><button data-rhythm="Quarterly" aria-pressed="false">Quarterly</button></div><p id="rhythm-caption">Your next chapter, one month at a time.</p></div><span class="visual-tag">A RHYTHM THAT FITS</span></div><div class="journey-copy"><svg class="icon"><use href="#i-clock"/></svg><h3>Build your own rhythm.</h3><p>Explore what regular investing could look like, at an amount that fits your life.</p></div></article>
-  <article class="journey-card reveal"><div class="journey-visual clarity-visual"><div class="clarity-chart"><div><span>Your progress</span><span class="tiny-tag">The long view</span></div><svg viewBox="0 0 250 100" aria-hidden="true"><defs><linearGradient id="mini-fill" x2="0" y2="1"><stop stop-color="#6cbbff" stop-opacity=".2"/><stop offset="1" stop-color="#6cbbff" stop-opacity="0"/></linearGradient></defs><path d="M0 90 18 82 35 84 54 68 70 72 88 60 105 65 124 44 142 51 160 31 178 38 196 24 214 27 233 9 250 3V100H0Z" fill="url(#mini-fill)"/><path d="M0 90 18 82 35 84 54 68 70 72 88 60 105 65 124 44 142 51 160 31 178 38 196 24 214 27 233 9 250 3" fill="none" stroke="#a4d5ff" stroke-width="2"/></svg><div class="clarity-receipt"><svg class="icon"><use href="#i-check"/></svg><span>Small moves. Clearer perspective.</span></div></div><span class="visual-tag">PROGRESS IN PERSPECTIVE</span></div><div class="journey-copy"><svg class="icon"><use href="#i-chart"/></svg><h3>See how it all connects.</h3><p>Go beyond a single number. Make room for a more informed long-term view.</p></div></article>
- </div></section>
- <section class="connected-section container section-space"><div class="connected-visual reveal"><img src="assets/orbits-v3.jpg" alt="Two sculptural glass and titanium orbits illuminated in blue" width="1086" height="1448" loading="lazy"><div class="floating-insight"><svg class="icon"><use href="#i-spark"/></svg><span>Everything connects.<small>The picture becomes clear.</small></span></div><span class="image-caption">A DIFFERENT KIND OF PERSPECTIVE.</span></div><div class="connected-copy reveal"><span class="eyebrow">THOUGHTFUL BY DESIGN</span><h2>Built around<br><span>your bigger picture.</span></h2><p>A platform should help you think clearly. Explore the information that matters, without losing sight of what you’re building.</p><div class="benefit-grid"><div><svg class="icon"><use href="#i-grid"/></svg><h3>One connected view</h3><p>See your sample portfolio and allocation together.</p></div><div><svg class="icon"><use href="#i-globe"/></svg><h3>A wider world</h3><p>Explore companies, market baskets, and bonds.</p></div><div><svg class="icon"><use href="#i-chart"/></svg><h3>A longer view</h3><p>Discover how time and contributions interact.</p></div><div><svg class="icon"><use href="#i-file"/></svg><h3>Context that helps</h3><p>Get familiar with the ideas behind investing.</p></div></div><button class="text-link" data-open="demo">Take a closer look <svg class="icon"><use href="#i-plus"/></svg></button></div></section>
- <section id="invest" class="invest-section container section-space"><div class="section-heading reveal"><div><span class="eyebrow">YOUR NEXT CHAPTER</span><h2>A world to invest in.<br><span>A way that’s yours.</span></h2></div><p>From the businesses shaping tomorrow to the foundations of a balanced portfolio. Explore a few possibilities.</p></div><div class="investment-browser reveal"><div class="asset-intro"><span id="asset-category" class="overline">A SHARE IN WHAT’S NEXT</span><h3 id="asset-title">Big ideas.<br>Real ownership.</h3><p id="asset-description">Explore the businesses you believe in. Discover familiar names and fresh perspectives from across the market.</p><button class="text-link" data-open="demo">Explore the platform <svg class="icon"><use href="#i-plus"/></svg></button></div><div class="market-browser"><div class="asset-tabs" role="tablist" aria-label="Investment types"><button id="tab-stocks" class="active" role="tab" aria-selected="true" aria-controls="asset-panel" data-asset="stocks">Stocks</button><button id="tab-etfs" role="tab" aria-selected="false" aria-controls="asset-panel" tabindex="-1" data-asset="etfs">ETFs</button><button id="tab-bonds" role="tab" aria-selected="false" aria-controls="asset-panel" tabindex="-1" data-asset="bonds">Bonds</button></div><div id="asset-panel" role="tabpanel" aria-labelledby="tab-stocks" tabindex="0"><div class="market-list" id="market-list"></div></div><p class="data-note">Illustrative examples. Sample prices, not live market data or recommendations.</p></div></div></section>
- <section id="possibilities" class="growth-section section-space"><div class="container"><div class="section-heading reveal"><div><span class="eyebrow">THE LONG VIEW</span><h2>A little, over time.<br><span>Explore what’s possible.</span></h2></div><p>Change the assumptions. Follow the bigger picture. See how regular contributions and time could work together.</p></div><div class="simulator reveal"><div class="simulator-controls"><div class="simulator-label"><svg class="icon"><use href="#i-chart"/></svg> Growth explorer</div><div class="calculator-control"><label for="monthly">Monthly contribution</label><output id="monthly-output" for="monthly">$250</output><input type="range" id="monthly" min="50" max="2000" step="50" value="250"><div class="range-labels"><span>$50</span><span>$2,000</span></div></div><div class="calculator-control"><label for="years">Time to grow</label><output id="years-output" for="years">20 years</output><input type="range" id="years" min="1" max="40" value="20"><div class="range-labels"><span>1 year</span><span>40 years</span></div></div><span class="return-label">Assumed annual return</span><div class="return-options" aria-label="Hypothetical annual return"><button data-return="3" aria-pressed="false">3%</button><button class="active" data-return="6" aria-pressed="true">6%</button><button data-return="9" aria-pressed="false">9%</button></div><p class="control-note">An assumption to explore,<br>not a promise of performance.</p></div><div class="simulator-results"><div class="projection-heading"><div><span>Hypothetical future value</span><strong id="future-value">$115,510</strong></div><span class="projection-pill" id="projection-period">After 20 years</span></div><div class="growth-chart-wrap"><div class="growth-axis"><span id="growth-axis-max">$120k</span><span id="growth-axis-mid">$60k</span><span>$0</span></div><svg id="growth-chart" viewBox="0 0 700 245" role="img" aria-label="Hypothetical investment growth compared with contributions"><defs><linearGradient id="growth-fill" x2="0" y2="1"><stop stop-color="#6cbbff" stop-opacity=".18"/><stop offset="1" stop-color="#6cbbff" stop-opacity="0"/></linearGradient></defs><path class="chart-grid" d="M0 5H700M0 120H700M0 235H700"/><path id="growth-area" fill="url(#growth-fill)"/><path id="contribution-line" fill="none" stroke="#65788f" stroke-width="1.6" stroke-dasharray="5 5"/><path id="growth-line" fill="none" stroke="#9bd5ff" stroke-width="2.6" stroke-linecap="round"/></svg><div class="growth-x-axis"><span>Today</span><span id="growth-mid-year">Year 10</span><span id="growth-end-year">Year 20</span></div></div><div class="projection-key"><span><i></i>Your contributions<strong id="contributions">$60,000</strong></span><span><i></i>Hypothetical growth<strong id="growth">$55,510</strong></span></div><p class="calculator-note" id="calculator-note">Illustration assumes a constant 6% annual return, compounded monthly, with contributions at month end. Returns are not guaranteed. Taxes, fees, inflation, and market losses are excluded.</p></div></div></div></section>
- <section class="security-section container section-space"><div class="security-copy reveal"><span class="eyebrow">CONSIDERED FROM THE GROUND UP</span><h2>Trust starts<br><span>with clarity.</span></h2><p>A financial product should put transparency, thoughtful permissions, and personal control at its foundation. Those principles shape the Geneve concept.</p><div class="security-points"><details open><summary><svg class="icon"><use href="#i-lock"/></svg> Your information, your control <span>+</span></summary><p>The signup preview stores details in your browser. You can remove them at any time using the privacy controls.</p></details><details><summary><svg class="icon"><use href="#i-file"/></svg> Clear about what you’re seeing <span>+</span></summary><p>Sample prices, illustrative portfolios, and hypothetical projections are identified throughout this experience.</p></details><details><summary><svg class="icon"><use href="#i-shield"/></svg> A preview you can explore <span>+</span></summary><p>No bank connection or deposit is needed. This concept does not process trades, access funds, or create financial accounts.</p></details></div><span class="security-footnote">A platform concept. Built with transparency in mind.</span></div><div class="security-visual reveal"><img src="assets/vault-v3.jpg" width="1086" height="1448" loading="lazy" alt="A precision titanium vault with blue illumination, an illustration of thoughtful design"><div class="security-visual-label"><svg class="icon"><use href="#i-shield"/></svg><span>Clarity is the foundation.</span></div></div></section>
- <section id="perspective" class="perspective-section container section-space"><div class="section-heading reveal"><div><span class="eyebrow">A LITTLE MORE UNDERSTANDING</span><h2>The ideas behind<br><span>your next move.</span></h2></div><p>Good questions can change your perspective. Start with the concepts that matter.</p></div><div class="articles-grid"><button class="article-card reveal" data-article="start"><div class="article-art article-photo"><img src="assets/portfolio-perspective.jpg" width="1024" height="1536" loading="lazy" alt="A thoughtful moment reviewing a portfolio"><span class="article-image-tag">A CONSIDERED START</span><span class="article-plus" aria-hidden="true">+</span></div><div class="article-meta">GETTING STARTED <span>4 MIN READ</span></div><h3>Your first investment starts<br>with a better question.</h3></button><button class="article-card reveal" data-article="balance"><div class="article-art article-orbit"><div class="editorial-orbits" aria-hidden="true"><i></i><i></i><i></i></div><span class="article-image-tag">THE WHOLE PICTURE</span><span class="article-plus" aria-hidden="true">+</span></div><div class="article-meta">PORTFOLIO THINKING <span>5 MIN READ</span></div><h3>Why your whole portfolio<br>matters more than one pick.</h3></button><button class="article-card reveal" data-article="time"><div class="article-art article-photo architecture-photo"><img src="assets/long-term-perspective.jpg" width="1024" height="1536" loading="lazy" alt="Timeless waterfront architecture"><span class="article-image-tag">TIME ON YOUR SIDE</span><span class="article-plus" aria-hidden="true">+</span></div><div class="article-meta">LONG-TERM MINDSET <span>3 MIN READ</span></div><h3>The quiet power of<br>showing up consistently.</h3></button></div></section>
- <section class="faq-section container section-space"><div class="reveal"><span class="eyebrow">GOOD QUESTIONS</span><h2>A little more<br><span>clarity.</span></h2><p class="faq-intro">The things you might be wondering.</p></div><div class="faq-list reveal"><details><summary>What is Geneve?<span>+</span></summary><p>Geneve is a concept for a modern investing platform. This interactive website demonstrates the proposed experience with sample portfolio data, educational content, and a hypothetical growth explorer.</p></details><details><summary>Can I make investments on this website?<span>+</span></summary><p>You can explore the demo and use the simulator, but live investment transactions, deposits, and accounts are not available.</p></details><details><summary>How does the growth explorer work?<span>+</span></summary><p>It estimates a hypothetical future value using your monthly contribution, selected time period, and a constant annual return assumption of 3%, 6%, or 9%, compounded monthly. It assumes month-end contributions and excludes taxes, fees, inflation, and losses. Real investment returns are uncertain.</p></details><details><summary>Are the market prices live?<span>+</span></summary><p>No. All holdings, prices, allocations, changes, and activity shown here are illustrative samples for this product concept.</p></details><details><summary>What happens when I request early access?<span>+</span></summary><p>Your name and email are saved only in your browser so you can preview the signup experience. No email is sent, and no mailing list subscription or financial account is created. You can clear the saved data in Privacy.</p></details></div></section>
- <section id="contact" class="contact-section container reveal" aria-labelledby="contact-heading">
-  <div class="contact-intro"><span class="eyebrow">A CONSIDERED NEXT STEP</span><h2 id="contact-heading">Your next chapter.<br><span>Let&#8217;s talk.</span></h2><p>Your goals deserve a thoughtful conversation. Share your details to take the next step with Geneve.</p><div class="contact-promise"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>A little more clarity.<small>A conversation built around you.</small></span></div></div>
-  <form id="contact-form" class="contact-form" novalidate aria-labelledby="contact-form-title"><div class="contact-form-heading"><h3 id="contact-form-title">Get in touch</h3><span>All fields are required</span></div><div class="contact-fields"><div class="contact-field"><label for="contact-name">Name</label><input id="contact-name" name="name" type="text" autocomplete="given-name" placeholder="Your name" maxlength="80" required aria-describedby="contact-name-error"><span id="contact-name-error" class="field-error"></span></div><div class="contact-field"><label for="contact-surname">Surname</label><input id="contact-surname" name="surname" type="text" autocomplete="family-name" placeholder="Your surname" maxlength="80" required aria-describedby="contact-surname-error"><span id="contact-surname-error" class="field-error"></span></div><div class="contact-field"><label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required aria-describedby="contact-email-error"><span id="contact-email-error" class="field-error"></span></div><div class="contact-field"><label for="contact-phone">Phone number</label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Include country code" maxlength="32" required aria-describedby="contact-phone-error"><span id="contact-phone-error" class="field-error"></span></div></div><button type="submit" class="button button-primary contact-submit">Request a conversation</button><p class="contact-privacy">Your details will be used to respond to your enquiry. <button type="button" data-legal="privacy">Privacy</button></p><p id="contact-status" class="contact-status" role="status" aria-live="polite" hidden></p></form>
- </section>
-</main>
-<footer class="footer container"><div class="footer-top"><div><a class="wordmark" href="#"><img class="brand-logo" src="assets/geneve-logo.svg" alt="" width="40" height="40">Geneve.</a><p>A clearer view of your financial future.</p></div><div class="footer-links"><div><span>EXPLORE</span><a href="#platform">The platform</a><a href="#invest">Ways to invest</a><a href="#possibilities">Growth explorer</a><a href="#contact">Contact</a></div><div><span>PERSPECTIVE</span><a href="#perspective">The long view</a><button data-open="demo">Explore demo</button><button data-open="access">Get started</button></div></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Geneve. An investing platform concept.</span><div><button data-legal="privacy">Privacy</button><button data-legal="terms">Terms</button><a href="#main">Back to top</a></div></div><p class="footer-disclaimer">Geneve is a fictional brand; no brokerage or advisory services are offered. Portfolio values and market examples are illustrative. Investing involves risk, including the possible loss of principal. Educational content is general information. Generated visuals illustrate the concept.</p><div class="footer-watermark" aria-hidden="true">Geneve.</div></footer>
-<dialog id="modal" aria-labelledby="modal-title"><button class="modal-close" aria-label="Close dialog">×</button><div id="modal-content"></div></dialog><div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+            <symbol id="i-grid" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24">
+                <path d="M3 3v18h18M6 15l4-5 4 3 6-7" />
+            </symbol>
+            <symbol id="i-layers" viewBox="0 0 24 24">
+                <path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5" />
+            </symbol>
+            <symbol id="i-clock" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+            </symbol>
+            <symbol id="i-globe" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <ellipse cx="12" cy="12" rx="4" ry="9" />
+                <path d="M3 12h18M5 6h14M5 18h14" />
+            </symbol>
+            <symbol id="i-shield" viewBox="0 0 24 24">
+                <path d="m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6l9-4Z" />
+                <path d="m8 12 3 3 5-6" />
+            </symbol>
+            <symbol id="i-search" viewBox="0 0 24 24">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m16 16 5 5" />
+            </symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" />
+            </symbol>
+            <symbol id="i-calendar" viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="16" rx="3" />
+                <path d="M7 2v6M17 2v6M3 11h18M7 15h2M12 15h2M7 18h2" />
+            </symbol>
+            <symbol id="i-check" viewBox="0 0 24 24">
+                <path d="m5 12 4 4L19 6" />
+            </symbol>
+            <symbol id="i-lock" viewBox="0 0 24 24">
+                <rect x="5" y="10" width="14" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+            </symbol>
+            <symbol id="i-file" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8M8 16h6" />
+            </symbol>
+            <symbol id="i-spark" viewBox="0 0 24 24">
+                <path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z" />
+            </symbol>
+        </defs>
+    </svg>
+    <header class="header">
+        <div class="nav container"><a class="wordmark" href="#" aria-label="Geneve home"><img class="brand-logo"
+                    src="assets/geneve-logo.svg" alt="" width="40" height="40">Geneve<span
+                    class="brand-period">.</span></a>
+            <nav class="desktop-nav" aria-label="Main navigation"><a href="#platform">The platform</a><a
+                    href="#invest">Ways to invest</a><a href="#possibilities">The long view</a><a
+                    href="#contact">Contact</a></nav>
+            <div class="nav-actions"><div class="theme-picker"><button class="theme-toggle" type="button" aria-label="Color theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"><svg class="icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg><svg class="icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 14.2A8.5 8.5 0 0 1 9.8 3.7 8.5 8.5 0 1 0 20.3 14.2Z"/></svg></button><div class="theme-menu" id="theme-menu" role="menu" aria-label="Color theme" hidden><span class="theme-menu-label">APPEARANCE</span><button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="light" tabindex="-1">Light<span aria-hidden="true">&#10003;</span></button><button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="dark" tabindex="-1">Dark<span aria-hidden="true">&#10003;</span></button><button type="button" role="menuitemradio" aria-checked="true" data-theme-choice="system" tabindex="0">System<span aria-hidden="true">&#10003;</span></button></div></div><button class="text-button" data-open="demo">Explore demo</button><button
+                    class="button button-primary button-small" data-open="access">Get started</button><button
+                    class="menu-toggle" aria-label="Open navigation" aria-expanded="false"
+                    aria-controls="mobile-nav"><span></span><span></span></button></div>
+        </div>
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><a href="#platform">The
+                platform</a><a href="#invest">Ways to invest</a><a href="#possibilities">The long view</a><a
+                href="#contact">Contact</a><button data-open="demo">Explore demo</button></nav>
+    </header>
+    <main id="main">
+        <section class="hero-section" aria-labelledby="hero-title">
+            <div class="hero-atmosphere" aria-hidden="true"><img src="assets/horizon-v3.jpg" width="2172" height="724"
+                    alt="">
+                <div class="atmosphere-glow"></div>
+                <div class="dot-field"></div>
+            </div>
+            <div class="hero-copy container"><span class="eyebrow hero-eyebrow"><svg class="icon">
+                        <use href="#i-spark" />
+                    </svg> A NEW PERSPECTIVE ON INVESTING</span>
+                <h1 id="hero-title">Perspective changes<br><span>everything.</span></h1>
+                <p>Your ambition deserves a clearer view. Bring your investments together and make space for what comes
+                    next.</p>
+                <div class="hero-actions"><button class="button button-primary" data-open="access">Make your next
+                        move</button><a class="button button-secondary" href="#platform">Explore the platform</a></div>
+                <div class="hero-caption"><span>Considered investing.</span><span>Built around your bigger
+                        picture.</span></div>
+            </div>
+            <section id="contact" class="contact-section container hero-contact" aria-labelledby="contact-heading">
+            <div class="contact-intro"><span class="eyebrow">A CONSIDERED NEXT STEP</span>
+                <h2 id="contact-heading">Your next chapter.<br><span>Let&#8217;s talk.</span></h2>
+                <p>Your goals deserve a thoughtful conversation. Share your details to take the next step with Geneve.
+                </p>
+                <div class="contact-promise"><svg class="icon" aria-hidden="true">
+                        <use href="#i-spark" />
+                    </svg><span>A little more clarity.<small>A conversation built around you.</small></span></div>
+            </div>
+            <form id="contact-form" class="contact-form" novalidate aria-labelledby="contact-form-title">
+                <div class="contact-form-heading">
+                    <h3 id="contact-form-title">Get in touch</h3><span>All fields are required</span>
+                </div>
+                <div class="contact-fields">
+                    <div class="contact-field"><label for="contact-name">Name</label><input id="contact-name"
+                            name="name" type="text" autocomplete="given-name" placeholder="Your name" maxlength="80"
+                            required aria-describedby="contact-name-error"><span id="contact-name-error"
+                            class="field-error"></span></div>
+                    <div class="contact-field"><label for="contact-surname">Surname</label><input id="contact-surname"
+                            name="surname" type="text" autocomplete="family-name" placeholder="Your surname"
+                            maxlength="80" required aria-describedby="contact-surname-error"><span
+                            id="contact-surname-error" class="field-error"></span></div>
+                    <div class="contact-field"><label for="contact-email">Email address</label><input id="contact-email"
+                            name="email" type="email" autocomplete="email" inputmode="email"
+                            placeholder="you@example.com" maxlength="254" required
+                            aria-describedby="contact-email-error"><span id="contact-email-error"
+                            class="field-error"></span></div>
+                    <div class="contact-field"><label for="contact-phone">Phone number</label><input id="contact-phone"
+                            name="phone" type="tel" autocomplete="tel" inputmode="tel"
+                            placeholder="Include country code" maxlength="32" required
+                            aria-describedby="contact-phone-error"><span id="contact-phone-error"
+                            class="field-error"></span></div>
+                </div><button type="submit" class="button button-primary contact-submit">Request a conversation</button>
+                <p class="contact-privacy">Your details will be used to respond to your enquiry. <button type="button"
+                        data-legal="privacy">Privacy</button></p>
+                <p id="contact-status" class="contact-status" role="status" aria-live="polite" hidden></p>
+            </form>
+        </section>
+        </section>
+        <section class="possibility-strip container reveal" aria-label="Platform experience">
+            <div><svg class="icon">
+                    <use href="#i-globe" />
+                </svg><span>A world to explore<strong>Stocks. ETFs. Bonds.</strong></span></div>
+            <div><svg class="icon">
+                    <use href="#i-layers" />
+                </svg><span>The pieces, together<strong>One connected view.</strong></span></div>
+            <div><svg class="icon">
+                    <use href="#i-chart" />
+                </svg><span>The long-term view<strong>Your pace. Your potential.</strong></span></div>
+            <div><svg class="icon">
+                    <use href="#i-spark" />
+                </svg><span>Considered by design<strong>Clarity comes first.</strong></span></div>
+        </section>
+        <section id="platform" class="platform-section container section-space">
+            <div class="section-heading reveal">
+                <div><span class="eyebrow">A WIDER VIEW</span>
+                    <h2>Less noise.<br><span>More possibility.</span></h2>
+                </div>
+                <p>Investing starts to feel different when the pieces make sense. Geneve brings a little more
+                    perspective to every step.</p>
+            </div>
+            <div class="journey-grid">
+                <article class="journey-card reveal">
+                    <div class="journey-visual mix-visual">
+                        <div class="mix-orbit" aria-hidden="true"></div>
+                        <div class="mix-card">
+                            <div><span class="mini-asset">S</span><span>Stocks & ETFs</span><strong>68%</strong></div>
+                            <div class="mix-bar"><i></i></div>
+                            <div><span class="mini-asset muted-asset">B</span><span>Bonds</span><strong>32%</strong>
+                            </div>
+                            <div class="mix-bar second-bar"><i></i></div>
+                        </div><span class="visual-tag">THE WHOLE PICTURE</span>
+                    </div>
+                    <div class="journey-copy"><svg class="icon">
+                            <use href="#i-layers" />
+                        </svg>
+                        <h3>Find your balance.</h3>
+                        <p>Understand what you own and how each investment fits your bigger picture.</p>
+                    </div>
+                </article>
+                <article class="journey-card reveal">
+                    <div class="journey-visual rhythm-visual">
+                        <div class="rhythm-window">
+                            <div><svg class="icon">
+                                    <use href="#i-calendar" />
+                                </svg><span>A little, on repeat.</span><span class="on-toggle"
+                                    aria-label="Sample plan enabled"></span></div><strong>$250<span>.00</span></strong>
+                            <div class="rhythm-tabs" aria-label="Sample contribution frequency"><button
+                                    data-rhythm="Weekly" aria-pressed="false">Weekly</button><button class="active"
+                                    data-rhythm="Monthly" aria-pressed="true">Monthly</button><button
+                                    data-rhythm="Quarterly" aria-pressed="false">Quarterly</button></div>
+                            <p id="rhythm-caption">Your next chapter, one month at a time.</p>
+                        </div><span class="visual-tag">A RHYTHM THAT FITS</span>
+                    </div>
+                    <div class="journey-copy"><svg class="icon">
+                            <use href="#i-clock" />
+                        </svg>
+                        <h3>Build your own rhythm.</h3>
+                        <p>Explore what regular investing could look like, at an amount that fits your life.</p>
+                    </div>
+                </article>
+                <article class="journey-card reveal">
+                    <div class="journey-visual clarity-visual">
+                        <div class="clarity-chart">
+                            <div><span>Your progress</span><span class="tiny-tag">The long view</span></div><svg
+                                viewBox="0 0 250 100" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="mini-fill" x2="0" y2="1">
+                                        <stop stop-color="var(--chart-line)" stop-opacity=".2" />
+                                        <stop offset="1" stop-color="var(--chart-line)" stop-opacity="0" />
+                                    </linearGradient>
+                                </defs>
+                                <path
+                                    d="M0 90 18 82 35 84 54 68 70 72 88 60 105 65 124 44 142 51 160 31 178 38 196 24 214 27 233 9 250 3V100H0Z"
+                                    fill="url(#mini-fill)" />
+                                <path
+                                    d="M0 90 18 82 35 84 54 68 70 72 88 60 105 65 124 44 142 51 160 31 178 38 196 24 214 27 233 9 250 3"
+                                    fill="none" stroke="var(--chart-line)" stroke-width="2" />
+                            </svg>
+                            <div class="clarity-receipt"><svg class="icon">
+                                    <use href="#i-check" />
+                                </svg><span>Small moves. Clearer perspective.</span></div>
+                        </div><span class="visual-tag">PROGRESS IN PERSPECTIVE</span>
+                    </div>
+                    <div class="journey-copy"><svg class="icon">
+                            <use href="#i-chart" />
+                        </svg>
+                        <h3>See how it all connects.</h3>
+                        <p>Go beyond a single number. Make room for a more informed long-term view.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="connected-section container section-space">
+            <div class="connected-visual reveal"><img src="assets/orbits-v3.jpg"
+                    alt="Two sculptural glass and titanium orbits illuminated in blue" width="1086" height="1448"
+                    loading="lazy">
+                <div class="floating-insight"><svg class="icon">
+                        <use href="#i-spark" />
+                    </svg><span>Everything connects.<small>The picture becomes clear.</small></span></div><span
+                    class="image-caption">A DIFFERENT KIND OF PERSPECTIVE.</span>
+            </div>
+            <div class="connected-copy reveal"><span class="eyebrow">THOUGHTFUL BY DESIGN</span>
+                <h2>Built around<br><span>your bigger picture.</span></h2>
+                <p>A platform should help you think clearly. Explore the information that matters, without losing sight
+                    of what you’re building.</p>
+                <div class="benefit-grid">
+                    <div><svg class="icon">
+                            <use href="#i-grid" />
+                        </svg>
+                        <h3>One connected view</h3>
+                        <p>See your sample portfolio and allocation together.</p>
+                    </div>
+                    <div><svg class="icon">
+                            <use href="#i-globe" />
+                        </svg>
+                        <h3>A wider world</h3>
+                        <p>Explore companies, market baskets, and bonds.</p>
+                    </div>
+                    <div><svg class="icon">
+                            <use href="#i-chart" />
+                        </svg>
+                        <h3>A longer view</h3>
+                        <p>Discover how time and contributions interact.</p>
+                    </div>
+                    <div><svg class="icon">
+                            <use href="#i-file" />
+                        </svg>
+                        <h3>Context that helps</h3>
+                        <p>Get familiar with the ideas behind investing.</p>
+                    </div>
+                </div><button class="text-link" data-open="demo">Take a closer look <svg class="icon">
+                        <use href="#i-plus" />
+                    </svg></button>
+            </div>
+        </section>
+        <section id="invest" class="invest-section container section-space">
+            <div class="section-heading reveal">
+                <div><span class="eyebrow">YOUR NEXT CHAPTER</span>
+                    <h2>A world to invest in.<br><span>A way that’s yours.</span></h2>
+                </div>
+                <p>From the businesses shaping tomorrow to the foundations of a balanced portfolio. Explore a few
+                    possibilities.</p>
+            </div>
+            <div class="investment-browser reveal">
+                <div class="asset-intro"><span id="asset-category" class="overline">A SHARE IN WHAT’S NEXT</span>
+                    <h3 id="asset-title">Big ideas.<br>Real ownership.</h3>
+                    <p id="asset-description">Explore the businesses you believe in. Discover familiar names and fresh
+                        perspectives from across the market.</p><button class="text-link" data-open="demo">Explore the
+                        platform <svg class="icon">
+                            <use href="#i-plus" />
+                        </svg></button>
+                </div>
+                <div class="market-browser">
+                    <div class="asset-tabs" role="tablist" aria-label="Investment types"><button id="tab-stocks"
+                            class="active" role="tab" aria-selected="true" aria-controls="asset-panel"
+                            data-asset="stocks">Stocks</button><button id="tab-etfs" role="tab" aria-selected="false"
+                            aria-controls="asset-panel" tabindex="-1" data-asset="etfs">ETFs</button><button
+                            id="tab-bonds" role="tab" aria-selected="false" aria-controls="asset-panel" tabindex="-1"
+                            data-asset="bonds">Bonds</button></div>
+                    <div id="asset-panel" role="tabpanel" aria-labelledby="tab-stocks" tabindex="0">
+                        <div class="market-list" id="market-list"></div>
+                    </div>
+                    <p class="data-note">Illustrative examples. Sample prices, not live market data or recommendations.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="possibilities" class="growth-section section-space">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <div><span class="eyebrow">THE LONG VIEW</span>
+                        <h2>A little, over time.<br><span>Explore what’s possible.</span></h2>
+                    </div>
+                    <p>Change the assumptions. Follow the bigger picture. See how regular contributions and time could
+                        work together.</p>
+                </div>
+                <div class="simulator reveal">
+                    <div class="simulator-controls">
+                        <div class="simulator-label"><svg class="icon">
+                                <use href="#i-chart" />
+                            </svg> Growth explorer</div>
+                        <div class="calculator-control"><label for="monthly">Monthly contribution</label><output
+                                id="monthly-output" for="monthly">$250</output><input type="range" id="monthly" min="50"
+                                max="2000" step="50" value="250">
+                            <div class="range-labels"><span>$50</span><span>$2,000</span></div>
+                        </div>
+                        <div class="calculator-control"><label for="years">Time to grow</label><output id="years-output"
+                                for="years">20 years</output><input type="range" id="years" min="1" max="40" value="20">
+                            <div class="range-labels"><span>1 year</span><span>40 years</span></div>
+                        </div><span class="return-label">Assumed annual return</span>
+                        <div class="return-options" aria-label="Hypothetical annual return"><button data-return="3"
+                                aria-pressed="false">3%</button><button class="active" data-return="6"
+                                aria-pressed="true">6%</button><button data-return="9" aria-pressed="false">9%</button>
+                        </div>
+                        <p class="control-note">An assumption to explore,<br>not a promise of performance.</p>
+                    </div>
+                    <div class="simulator-results">
+                        <div class="projection-heading">
+                            <div><span>Hypothetical future value</span><strong id="future-value">$115,510</strong></div>
+                            <span class="projection-pill" id="projection-period">After 20 years</span>
+                        </div>
+                        <div class="growth-chart-wrap">
+                            <div class="growth-axis"><span id="growth-axis-max">$120k</span><span
+                                    id="growth-axis-mid">$60k</span><span>$0</span></div><svg id="growth-chart"
+                                viewBox="0 0 700 245" role="img"
+                                aria-label="Hypothetical investment growth compared with contributions">
+                                <defs>
+                                    <linearGradient id="growth-fill" x2="0" y2="1">
+                                        <stop stop-color="var(--chart-line)" stop-opacity=".18" />
+                                        <stop offset="1" stop-color="var(--chart-line)" stop-opacity="0" />
+                                    </linearGradient>
+                                </defs>
+                                <path class="chart-grid" d="M0 5H700M0 120H700M0 235H700" />
+                                <path id="growth-area" fill="url(#growth-fill)" />
+                                <path id="contribution-line" fill="none" stroke="var(--chart-secondary)" stroke-width="1.6"
+                                    stroke-dasharray="5 5" />
+                                <path id="growth-line" fill="none" stroke="var(--chart-line)" stroke-width="2.6"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <div class="growth-x-axis"><span>Today</span><span id="growth-mid-year">Year 10</span><span
+                                    id="growth-end-year">Year 20</span></div>
+                        </div>
+                        <div class="projection-key"><span><i></i>Your contributions<strong
+                                    id="contributions">$60,000</strong></span><span><i></i>Hypothetical growth<strong
+                                    id="growth">$55,510</strong></span></div>
+                        <p class="calculator-note" id="calculator-note">Illustration assumes a constant 6% annual
+                            return, compounded monthly, with contributions at month end. Returns are not guaranteed.
+                            Taxes, fees, inflation, and market losses are excluded.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="security-section container section-space">
+            <div class="security-copy reveal"><span class="eyebrow">CONSIDERED FROM THE GROUND UP</span>
+                <h2>Trust starts<br><span>with clarity.</span></h2>
+                <p>A financial product should put transparency, thoughtful permissions, and personal control at its
+                    foundation. Those principles shape the Geneve concept.</p>
+                <div class="security-points">
+                    <details open>
+                        <summary><svg class="icon">
+                                <use href="#i-lock" />
+                            </svg> Your information, your control <span>+</span></summary>
+                        <p>The contact form requests only your name, surname, email address, and phone number. It does not request financial account information.</p>
+                    </details>
+                    <details>
+                        <summary><svg class="icon">
+                                <use href="#i-file" />
+                            </svg> Clear about what you’re seeing <span>+</span></summary>
+                        <p>Sample prices, illustrative portfolios, and hypothetical projections are identified
+                            throughout this experience.</p>
+                    </details>
+                    <details>
+                        <summary><svg class="icon">
+                                <use href="#i-shield" />
+                            </svg> A preview you can explore <span>+</span></summary>
+                        <p>No bank connection or deposit is needed. This concept does not process trades, access funds,
+                            or create financial accounts.</p>
+                    </details>
+                </div><span class="security-footnote">A platform concept. Built with transparency in mind.</span>
+            </div>
+            <div class="security-visual reveal"><img src="assets/vault-v3.jpg" width="1086" height="1448" loading="lazy"
+                    alt="A precision titanium vault with blue illumination, an illustration of thoughtful design">
+                <div class="security-visual-label"><svg class="icon">
+                        <use href="#i-shield" />
+                    </svg><span>Clarity is the foundation.</span></div>
+            </div>
+        </section>
+        <section id="perspective" class="perspective-section container section-space">
+            <div class="section-heading reveal">
+                <div><span class="eyebrow">A LITTLE MORE UNDERSTANDING</span>
+                    <h2>The ideas behind<br><span>your next move.</span></h2>
+                </div>
+                <p>Good questions can change your perspective. Start with the concepts that matter.</p>
+            </div>
+            <div class="articles-grid"><button class="article-card reveal" data-article="start">
+                    <div class="article-art article-photo"><img src="assets/portfolio-perspective.jpg" width="1024"
+                            height="1536" loading="lazy" alt="A thoughtful moment reviewing a portfolio"><span
+                            class="article-image-tag">A CONSIDERED START</span><span class="article-plus"
+                            aria-hidden="true">+</span></div>
+                    <div class="article-meta">GETTING STARTED <span>4 MIN READ</span></div>
+                    <h3>Your first investment starts<br>with a better question.</h3>
+                </button><button class="article-card reveal" data-article="balance">
+                    <div class="article-art article-orbit">
+                        <div class="editorial-orbits" aria-hidden="true"><i></i><i></i><i></i></div><span
+                            class="article-image-tag">THE WHOLE PICTURE</span><span class="article-plus"
+                            aria-hidden="true">+</span>
+                    </div>
+                    <div class="article-meta">PORTFOLIO THINKING <span>5 MIN READ</span></div>
+                    <h3>Why your whole portfolio<br>matters more than one pick.</h3>
+                </button><button class="article-card reveal" data-article="time">
+                    <div class="article-art article-photo architecture-photo"><img
+                            src="assets/long-term-perspective.jpg" width="1024" height="1536" loading="lazy"
+                            alt="Timeless waterfront architecture"><span class="article-image-tag">TIME ON YOUR
+                            SIDE</span><span class="article-plus" aria-hidden="true">+</span></div>
+                    <div class="article-meta">LONG-TERM MINDSET <span>3 MIN READ</span></div>
+                    <h3>The quiet power of<br>showing up consistently.</h3>
+                </button></div>
+        </section>
+        <section class="faq-section container section-space">
+            <div class="reveal"><span class="eyebrow">GOOD QUESTIONS</span>
+                <h2>A little more<br><span>clarity.</span></h2>
+                <p class="faq-intro">The things you might be wondering.</p>
+            </div>
+            <div class="faq-list reveal">
+                <details>
+                    <summary>What is Geneve?<span>+</span></summary>
+                    <p>Geneve is a concept for a modern investing platform. This interactive website demonstrates the
+                        proposed experience with sample portfolio data, educational content, and a hypothetical growth
+                        explorer.</p>
+                </details>
+                <details>
+                    <summary>Can I make investments on this website?<span>+</span></summary>
+                    <p>You can explore the demo and use the simulator, but live investment transactions, deposits, and
+                        accounts are not available.</p>
+                </details>
+                <details>
+                    <summary>How does the growth explorer work?<span>+</span></summary>
+                    <p>It estimates a hypothetical future value using your monthly contribution, selected time period,
+                        and a constant annual return assumption of 3%, 6%, or 9%, compounded monthly. It assumes
+                        month-end contributions and excludes taxes, fees, inflation, and losses. Real investment returns
+                        are uncertain.</p>
+                </details>
+                <details>
+                    <summary>Are the market prices live?<span>+</span></summary>
+                    <p>No. All holdings, prices, allocations, changes, and activity shown here are illustrative samples
+                        for this product concept.</p>
+                </details>
+                <details>
+                    <summary>How can I get in touch?<span>+</span></summary>
+                    <p>Use the contact form at the top of the page and provide your name, surname, email address, and phone number. Enquiry delivery must be connected before requests can be sent.</p>
+                </details>
+            </div>
+        </section>
+        
+    </main>
+    <footer class="footer container">
+        <div class="footer-top">
+            <div><a class="wordmark" href="#"><img class="brand-logo" src="assets/geneve-logo.svg" alt="" width="40"
+                        height="40">Geneve.</a>
+                <p>A clearer view of your financial future.</p>
+            </div>
+            <div class="footer-links">
+                <div><span>EXPLORE</span><a href="#platform">The platform</a><a href="#invest">Ways to invest</a><a
+                        href="#possibilities">Growth explorer</a><a href="#contact">Contact</a></div>
+                <div><span>PERSPECTIVE</span><a href="#perspective">The long view</a><button data-open="demo">Explore
+                        demo</button><button data-open="access">Get started</button></div>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>© <span id="year">2026</span> Geneve. An investing platform concept.</span>
+            <div><button data-legal="privacy">Privacy</button><button data-legal="terms">Terms</button><a
+                    href="#main">Back to top</a></div>
+        </div>
+        <p class="footer-disclaimer">Geneve is a fictional brand; no brokerage or advisory services are offered.
+            Portfolio values and market examples are illustrative. Investing involves risk, including the possible loss
+            of principal. Educational content is general information. Generated visuals illustrate the concept.</p>
+        <div class="footer-watermark" aria-hidden="true">Geneve.</div>
+    </footer>
+    <dialog id="modal" aria-labelledby="modal-title"><button class="modal-close" aria-label="Close dialog">×</button>
+        <div id="modal-content"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
+
 </html>

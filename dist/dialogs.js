@@ -14,7 +14,7 @@ menuToggle.addEventListener('click', () => {
 });
 $$('#mobile-nav a, #mobile-nav button').forEach(link => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-window.matchMedia('(min-width: 681px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+window.matchMedia('(min-width: 761px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
 
 function openModal(html) {
   lastFocused = document.activeElement;
@@ -33,20 +33,11 @@ modal.addEventListener('click', event => {
 });
 
 function openAccess() {
-  openModal(`<span class="modal-kicker">YOUR NEXT CHAPTER</span><h2 class="modal-title" id="modal-title">A future worth<br><em>looking forward to.</em></h2><p class="modal-description">Take a look at the Geneve early-access experience. Start with your name and email.</p><form class="signup-form"><label for="signup-name">First name</label><input id="signup-name" name="name" autocomplete="given-name" placeholder="Your first name" required maxlength="60"><label for="signup-email">Email address</label><input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"><button class="button button-dark" type="submit">Preview early access <span class="button-spark" aria-hidden="true">✳</span></button></form><p class="form-note">Concept preview: your details stay in this browser. You won’t be added to a real waitlist, and no account is created.</p>`);
-  $('.signup-form', modal).addEventListener('submit', event => {
-    event.preventDefault();
-    const name = $('#signup-name').value.trim();
-    if (!name) { $('#signup-name').setCustomValidity('Please enter your first name.'); $('#signup-name').reportValidity(); return; }
-    const email = $('#signup-email').value.trim();
-    let saved = false;
-    try { localStorage.setItem('aven-access-preview', JSON.stringify({ name, email, savedAt: new Date().toISOString() })); saved = true; } catch { /* Browser storage is optional. */ }
-    modalContent.innerHTML = `<div class="modal-success"><span class="modal-success-icon" aria-hidden="true">✓</span><span class="modal-kicker">A LITTLE LOOK AHEAD</span><h2 class="modal-title" id="modal-title">You’re in good<br><em>company.</em></h2><p class="modal-description" id="success-message"></p><p class="form-note">This is a product concept. No email was sent, no account was created, and you haven’t joined an actual mailing list.</p><button class="button button-dark" id="success-close">Keep exploring</button></div>`;
-    $('#success-message').textContent = saved ? `Thanks, ${name}. Your early-access preview has been saved in this browser.` : `Thanks, ${name}. You’ve completed the signup preview. This browser could not save your preference.`;
-    $('#success-close').addEventListener('click', closeModal);
-    $('#success-close').focus();
-  });
-  $('#signup-name').addEventListener('input', event => event.target.setCustomValidity(''));
+  closeMenu();
+  const contact=document.querySelector('#contact');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  contact.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});
+  document.querySelector('#contact-name').focus({preventScroll:true});
 }
 
 const demoViews = {
@@ -87,7 +78,7 @@ $$('[data-article]').forEach(button => button.addEventListener('click', () => {
 }));
 $$('[data-legal]').forEach(button => button.addEventListener('click', () => {
   const privacy = button.dataset.legal === 'privacy';
-  openModal(privacy ? '<span class="modal-kicker">YOUR INFORMATION</span><h2 class="modal-title" id="modal-title">Privacy, simply.</h2><div class="modal-article-body"><p>The contact form requests your name, surname, email address, and phone number to respond to an enquiry. Contact details are not saved to browser storage. Delivery must be connected before the form can send an enquiry.</p><p>This concept site does not send signup information to a server. If you complete the early-access preview, your name and email are saved in your browser’s local storage.</p><p>You can remove that information using the button below, or clear this site’s data in your browser settings. This page loads fonts from Google Fonts, which receives the network information needed to deliver them.</p></div><button class="button button-dark" id="clear-data" style="margin-top:24px">Clear my preview data</button>' : '<span class="modal-kicker">ABOUT THIS EXPERIENCE</span><h2 class="modal-title" id="modal-title">A concept to explore.</h2><div class="modal-article-body"><p>Geneve is a fictional investing platform presented as an interactive design concept. No financial services, account opening, transactions, or regulated advice are provided.</p><p>All market prices, returns, holdings, and recurring plans are sample data. The simulator uses your selected illustrative return assumption and does not forecast investment performance. Any future production service would require its own terms, disclosures, and privacy policy.</p></div>');
+  openModal(privacy ? '<span class="modal-kicker">YOUR INFORMATION</span><h2 class="modal-title" id="modal-title">Privacy, simply.</h2><div class="modal-article-body"><p>The contact form requests your name, surname, email address, and phone number to respond to an enquiry. Contact details are not saved to browser storage. Delivery must be connected before the form can send an enquiry.</p><p>Your appearance preference is saved in this browser. You can choose Light, Dark, or System at any time using the theme control. Earlier signup previews may also have saved details locally; the button below removes those preview details.</p><p>You can remove that information using the button below, or clear this site’s data in your browser settings. This page loads fonts from Google Fonts, which receives the network information needed to deliver them.</p></div><button class="button button-dark" id="clear-data" style="margin-top:24px">Clear my preview data</button>' : '<span class="modal-kicker">ABOUT THIS EXPERIENCE</span><h2 class="modal-title" id="modal-title">A concept to explore.</h2><div class="modal-article-body"><p>Geneve is a fictional investing platform presented as an interactive design concept. No financial services, account opening, transactions, or regulated advice are provided.</p><p>All market prices, returns, holdings, and recurring plans are sample data. The simulator uses your selected illustrative return assumption and does not forecast investment performance. Any future production service would require its own terms, disclosures, and privacy policy.</p></div>');
   $('#clear-data')?.addEventListener('click', () => {
     try { localStorage.removeItem('aven-access-preview'); showToast('Your saved preview data has been cleared.'); } catch { showToast('Browser storage is unavailable. You can clear site data in your browser settings.'); }
     closeModal();
