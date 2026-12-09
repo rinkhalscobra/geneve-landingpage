@@ -1,6 +1,6 @@
 # GenevCRM contact integration
 
-The form submits to the same-origin `POST /api/contact` Worker route. The server validates the four fields and forwards them as `first_name`, `last_name`, `full_name`, `email`, and `phone`, with platform `Geneve landing page` and a unique `geneve-web-<UUID>` external reference.
+The form submits to the same-origin `POST /api/contact` Worker route. The server validates the four fields and forwards them as `first_name`, `last_name`, `full_name`, `email`, and `phone`, with platform `Ger` and a unique `geneve-web-<UUID>` external reference.
 
 `GENEVCRM_AFFILIATE_API_KEY` is a private Sites runtime secret. Never put its value in the public directory, hosting manifest, source, or build output. `.env.example` contains its name only.
 

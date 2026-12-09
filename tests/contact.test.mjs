@@ -29,7 +29,7 @@ test('maps all four fields correctly and keeps the secret in upstream headers on
  }});
  const response=await app(request(body),env);const receipt=await response.json();
  assert.equal(response.status,201);assert.equal(receipt.ok,true);assert.equal(receipt.lead_id,'crm-lead-1');assert.equal(response.headers.get('cache-control'),'no-store');
- assert.deepEqual({first:posted.first_name,last:posted.last_name,email:posted.email,phone:posted.phone},{first:'Max',last:'Mustermann',email:'max@example.com',phone:'+491701234567'});assert.equal(posted.platform,'Geneve landing page');assert.equal(posted.external_lead_id,'geneve-web-'+body.request_id);assert.ok(!JSON.stringify(receipt).includes(env.GENEVCRM_AFFILIATE_API_KEY));
+ assert.deepEqual({first:posted.first_name,last:posted.last_name,email:posted.email,phone:posted.phone},{first:'Max',last:'Mustermann',email:'max@example.com',phone:'+491701234567'});assert.equal(posted.platform,'Ger');assert.equal(posted.external_lead_id,'geneve-web-'+body.request_id);assert.ok(!JSON.stringify(receipt).includes(env.GENEVCRM_AFFILIATE_API_KEY));
 });
 test('finds an existing assigned lead without reposting it',async()=>{
  const body=details();let posts=0;const app=createApp({upstreamFetch:async(url,options)=>{if(options.method==='POST')posts++;return reply({ok:true,leads:[{lead_id:'assigned-lead',external_lead_id:'geneve-web-'+body.request_id,status:'converted'}]});}});

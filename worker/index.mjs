@@ -49,7 +49,7 @@ export function createApp({upstreamFetch=(input,init)=>globalThis.fetch(input,in
   let existing;try{existing=await lookup(key,externalId);}catch(error){console.warn('GenevCRM lookup unavailable',{category:error.name});return {body:{ok:false,error:'crm_unavailable',retry_mode:data.mode==='check'?'check':'submit'},status:503};}
   if(existing)return accepted(existing.lead_id,externalId,true);
   if(data.mode==='check')return {body:{ok:false,error:'not_received',retry_mode:'submit'},status:409};
-  const payload={first_name:data.fields.name,last_name:data.fields.surname,full_name:`${data.fields.name} ${data.fields.surname}`,email:data.fields.email,phone:data.fields.phone,platform:'Geneve landing page',external_lead_id:externalId,payload:{source:'geneve_contact_form',page:'/',form_version:1}};
+  const payload={first_name:data.fields.name,last_name:data.fields.surname,full_name:`${data.fields.name} ${data.fields.surname}`,email:data.fields.email,phone:data.fields.phone,platform:'Ger',external_lead_id:externalId,payload:{source:'geneve_contact_form',page:'/',form_version:1}};
   let response,result;
   try{
    response=await crmFetch(INGEST_PATH,key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
