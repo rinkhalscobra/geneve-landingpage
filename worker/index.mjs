@@ -33,7 +33,7 @@ async function readJsonBody(request) {
  try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{throw new Error('invalid_json');}
 }
 
-export function createApp({upstreamFetch=globalThis.fetch,assets={},clock=()=>Date.now()}={}) {
+export function createApp({upstreamFetch=(input,init)=>globalThis.fetch(input,init),assets={},clock=()=>Date.now()}={}) {
  const inFlight=new Map();const limits=new Map();const decodedAssets=new Map();
  const crmFetch=(path,key,options={})=>upstreamFetch(new URL(path,CRM_ORIGIN),{...options,headers:{Authorization:`Bearer ${key}`,Accept:'application/json',...(options.headers||{})},redirect:'error',signal:AbortSignal.timeout(10000)});
  async function lookup(key,externalId) {
@@ -46,7 +46,7 @@ export function createApp({upstreamFetch=globalThis.fetch,assets={},clock=()=>Da
  const accepted=(leadId,externalId,duplicate=false)=>({body:{ok:true,lead_id:leadId,external_lead_id:externalId,duplicate},status:duplicate?200:201});
  async function submit(data,key) {
   const externalId=`geneve-web-${data.requestId}`;
-  let existing;try{existing=await lookup(key,externalId);}catch(error){console.warn('GenevCRM lookup unavailable',{category:error.name});return {body:{ok:false,error:'crm_unavailable',retry_mode:data.mode==='check'?'check':'submit'},status:503};}
+  let existing;try{existing=await lookup(key,externalId);}catch(error){console.warn('GenevCRM lookup unavailable',{category:error.name,detail:String(error.message||'').replaceAll(key,'[redacted]').slice(0,200)});return {body:{ok:false,error:'crm_unavailable',retry_mode:data.mode==='check'?'check':'submit'},status:503};}
   if(existing)return accepted(existing.lead_id,externalId,true);
   if(data.mode==='check')return {body:{ok:false,error:'not_received',retry_mode:'submit'},status:409};
   const payload={first_name:data.fields.name,last_name:data.fields.surname,full_name:`${data.fields.name} ${data.fields.surname}`,email:data.fields.email,phone:data.fields.phone,platform:'Geneve landing page',external_lead_id:externalId,payload:{source:'geneve_contact_form',page:'/',form_version:1}};

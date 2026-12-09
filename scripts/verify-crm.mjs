@@ -33,14 +33,16 @@ try {
   const result = await lookup();
   console.log(JSON.stringify({httpStatus:result.status,ok:result.body.ok===true,count:result.body.count,error:result.body.error}));
   if (result.status !== 200 || result.body.ok !== true) process.exitCode = 1;
- } else if (input.mode === 'verify') {
+ } else if (input.mode === 'verify' || input.mode === 'check') {
   const endpoint = new URL('/api/contact', input.siteUrl);
   const payload = {name:'GENEVE INTEGRATION TEST',surname:'Do not contact',email:`geneve-test-${requestId}@example.com`,phone:'+12025550123',request_id:requestId};
+  if(input.mode==='check')payload.mode='check';
   const headers = {'Content-Type':'application/json',Accept:'application/json',Origin:endpoint.origin};
   if (input.siteToken) headers['OAI-Sites-Authorization'] = `Bearer ${input.siteToken}`;
   const response = await fetch(endpoint,{method:'POST',headers,body:JSON.stringify(payload),redirect:'error',signal:AbortSignal.timeout(30000)});
   const receipt = await response.json();
   console.log(JSON.stringify({stage:'site_submission',httpStatus:response.status,ok:receipt.ok,lead_id:receipt.lead_id,external_lead_id:externalId,error:receipt.error}));
+  if(input.mode==='check')process.exit(0);
   if (!response.ok || receipt.ok !== true) throw new Error('Site did not confirm CRM acceptance; do not blindly repeat this test');
   const result = await lookup();
   const lead = result.body.leads?.find(lead=>lead.external_lead_id===externalId);
